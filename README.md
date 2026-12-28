@@ -1,7 +1,7 @@
 # lixel-dxf-converter 
 Lixel Survey Tools — DXF & GSI Converter
 
-Version 1.8 | Browser-based | Offline | Free
+Version 2.2 | Browser-based | Offline | Free
 
 A lightweight, browser-based toolkit designed for land surveyors, geospatial professionals, CAD operators and engineers working with Lixel Studio, Leica surveying instruments and AutoCAD.
 
@@ -18,6 +18,7 @@ DXF → AutoCAD	Repair DXF files and improve AutoCAD compatibility
 Points → DXF (M1502)	Convert survey points into editable M1502 blocks
 Points → DXF (TEXT)	Generate elevation labels as standard AutoCAD TEXT entities
 GSI → Lixel GCP	Convert Leica GSI files into Lixel Studio ground control point files
+AutoCAD Scripts	Download individual AutoLISP scripts with usage instructions
 
 1. DXF to AutoCAD Converter
 
@@ -254,6 +255,21 @@ Import into Lixel Studio
 8. Perform the coordinate transformation.
 9. Review transformation residuals and control point accuracy.
 
+4. AutoCAD Scripts
+
+The AutoCAD Scripts tab lists eight standalone LSP files with ten commands. Each file can be downloaded separately. Load it in AutoCAD with APPLOAD, then enter the command listed in its card.
+
+Files are stored in scripts/autocad/ and are the latest retained source versions. The website does not execute AutoLISP; it only serves the files for download. Test commands in a copy of your DWG first. Windows ActiveX is used by the scripts; AutoCAD for Mac and LT compatibility is not guaranteed.
+
+* DOOR_v5.lsp — DOOR
+* FLOORHEIGHT.lsp — FLOORHEIGHT
+* HEIGHTOFFSET_v2.lsp — HEIGHTOFFSET
+* HROT.lsp — HROT, HROTRESET
+* M1502EXPORT_v2.lsp — M1502EXPORT
+* M1502TEXT.lsp — M1502TEXT
+* MapLettersToLines_v7_preview.lsp — MAPLETTERS7PREVIEW, MAPBLOCKCHECK7
+* RotateMarks.lsp — ROTATEMARK
+
 Typical Surveying Workflows
 
 Workflow A — Lixel Studio to AutoCAD
@@ -338,7 +354,7 @@ https://rastamonsta064.github.io/lixel-dxf-converter/
 Offline
 
 1. Download index.html from this repository.
-2. Open the file using a modern web browser.
+2. Open the file using a modern web browser. To use the AutoCAD script downloads offline, keep the scripts/autocad/ folder alongside index.html.
 3. Select the required conversion tool.
 4. Load your survey file.
 5. Configure the conversion settings.
@@ -363,7 +379,9 @@ Project Structure
 
 lixel-dxf-converter/
 ├── index.html
-└── README.md
+├── README.md
+└── scripts/
+    └── autocad/ (eight .lsp files)
 
 The application interface, styles, conversion algorithms and export functionality are contained within a single HTML file.
 
@@ -385,6 +403,11 @@ Potential future improvements:
 * Improved quality-control reports.
 
 Version History
+
+v2.2
+
+* Added AutoCAD Scripts: eight individual downloads and command instructions.
+* Preserved all previous converters, including circular survey marks and the office Hebrew SHX profile.
 
 v1.8
 
@@ -442,3 +465,4 @@ Please use the GitHub Issues section to report problems or propose improvements.
 Built for surveyors, by a surveyor.
 
 Less manual work. More time in the field.
+

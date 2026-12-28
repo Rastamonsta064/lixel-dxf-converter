@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lixel → AutoCAD · DXF + Heights + GSI Converter v2.1.1</title>
+<title>Lixel → AutoCAD · DXF + Heights + GSI Converter + AutoLISP v2.2</title>
 <style>
 :root{color-scheme:light;--ink:#17202e;--sub:#657083;--edge:#e2e7ed;--bg:#f4f6fa;--accent:#2259cc;--pale:#eef4ff;--ok:#17693b;--warn:#97520d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:900px;margin:0 auto;padding:40px 20px 68px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-size:11px;font-weight:800}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:27px}h1{font-size:clamp(27px,5vw,40px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 10px}p{margin:0;color:var(--sub)}.pill{background:#e3eafa;color:#244ba2;padding:6px 10px;font-size:12px;border-radius:50px;white-space:nowrap;font-weight:700}.drop{border:2px dashed #a9bad6;background:#fff;border-radius:18px;padding:35px 22px;text-align:center;transition:.2s}.drop.over{border-color:var(--accent);background:var(--pale)}.drop .ico{font-size:31px;margin-bottom:8px}.drop h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}.drop p{margin-bottom:18px}input[type=file]{position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3;text-decoration:none}.btn:hover{filter:brightness(.94)}.btn.ghost{background:#fff;color:var(--ink);border-color:#d1d9e4}.btn:disabled{opacity:.45;cursor:not-allowed}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.section-title h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--sub)}.files{display:grid;gap:12px}.file{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:19px}.file-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.file-name{font-size:16px;font-weight:750;overflow-wrap:anywhere}.file-size{color:var(--sub);font-size:12px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tag{background:#f3f5f8;border:1px solid #edf0f3;border-radius:7px;padding:3px 8px;font-size:12px}.msg{font-size:13px;color:var(--sub);margin-top:10px}.msg.warning{color:var(--warn)}.msg.success{color:var(--ok)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.info{padding:18px;background:#fff;border:1px solid var(--edge);border-radius:12px}.info h3{font-size:15px;margin:0 0 7px}.info p{font-size:13px}.foot{font-size:12px;color:var(--sub);margin-top:22px}.empty{color:var(--sub);font-size:13px}code{background:#f0f3f7;border-radius:4px;padding:1px 4px}.downloadall{display:none}.file .bad{color:#b42318}details{margin-top:20px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:14px 18px}summary{font-weight:700;cursor:pointer}ol{padding-left:22px;color:var(--sub)}ol li{padding:3px 0}@media(max-width:600px){main{padding:28px 13px}.hero{display:block}.pill{display:inline-block;margin-top:13px}.card-grid{grid-template-columns:1fr}.drop{padding:25px 13px}}
@@ -10,16 +10,40 @@
 .tool-tabs{display:flex;gap:8px;background:#e7edf7;padding:5px;border-radius:12px;margin:0 0 18px}.tool-tab{flex:1;background:transparent;border:0;border-radius:8px;padding:12px 10px;color:#4e617d;font-size:15px;font-weight:700;cursor:pointer}.tool-tab.active{background:#fff;color:#194bb3;box-shadow:0 1px 6px #17202e15}.tool-panel[hidden],#pt-file-info[hidden],#pt-settings[hidden]{display:none!important}.settings-title{font-size:17px;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#4d5b6f}.fields select,.fields input[type="number"]{width:100%;min-width:0;padding:10px;border:1px solid #cbd4df;background:#fff;border-radius:8px;color:var(--ink);font-size:14px}.checkline{display:flex;gap:9px;align-items:center;margin-top:15px;font-size:14px;color:var(--ink);font-weight:600;cursor:pointer}.checkline input{width:17px;height:17px}.pt-preview{white-space:pre;overflow-x:auto;max-height:260px;background:#141d2b;color:#d1f4d9;border-radius:10px;padding:16px 13px;font-size:13px;line-height:1.6;tab-size:4}.pt-settings .bad{color:#b42318}.pt-settings .success{color:#17693b}@media(max-width:600px){.fields{grid-template-columns:1fr}.tool-tab{font-size:13px;padding:10px 5px}}
 
 .gsi-textarea{width:100%;min-height:145px;resize:vertical;padding:11px 12px;border:1px solid #cbd4df;border-radius:8px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff}.gsi-check{white-space:pre-wrap}.gsi-fields select{width:100%;min-width:0;padding:10px;border:1px solid #cbd4df;background:#fff;border-radius:8px;color:var(--ink);font-size:14px}
+
+/* Individual AutoLISP downloads */
+.scripts-title{margin-top:24px}
+.scripts-install h3,.script-info h3{font-size:17px;margin:0 0 4px;line-height:1.35}
+.scripts-install{margin-bottom:14px}.scripts-install ol{margin:8px 0 10px}
+.script-list{display:grid;gap:10px}
+.script-card{padding:17px 19px}
+.script-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.script-info{min-width:0;flex:1}
+.script-desc{font-size:14px;line-height:1.45}
+.script-commands{font-size:12px;margin-top:7px;color:#4e617d;overflow-wrap:anywhere}
+.script-download{white-space:nowrap;flex-shrink:0}
+.script-instructions{margin-top:12px;padding:11px 12px;border-radius:8px;background:#f8fafc}
+.script-instructions summary{font-size:13px;color:var(--ink)}
+.script-instructions ol{margin:9px 0 0;padding-left:22px;font-size:13px}
+.script-note{font-size:13px;margin-top:9px;color:var(--warn)}
+@media(max-width:600px){
+ .tool-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tool-tab{min-width:0}
+ .script-card{padding:14px}.script-head{gap:10px}.script-download{font-size:12px;padding:9px 10px}
+ .script-info h3{font-size:16px}
+}
+@media(max-width:360px){.script-head{flex-wrap:wrap}.script-download{width:100%}}
+
 </style>
 </head>
 <body>
 <main>
- <section class="hero"><div><div class="eyebrow">Локальная утилита · Без сервера</div><h1>Lixel → AutoCAD <small style="font-size:.32em;vertical-align:middle;color:#657083">v2.1.1</small></h1><p>Исправление DXF, преобразование высот в TEXT, блоки M1502 и круглые отметки, создание файлов опорных точек Lixel Studio из Leica GSI. Обработка файлов только на твоём устройстве.</p></div><span class="pill">v2.1.1 · Офлайн</span></section>
+ <section class="hero"><div><div class="eyebrow">Локальная утилита · Без сервера</div><h1>Lixel → AutoCAD <small style="font-size:.32em;vertical-align:middle;color:#657083">v2.2</small></h1><p>Исправление DXF, преобразование высот в TEXT, блоки M1502 и круглые отметки, создание файлов опорных точек Lixel Studio из Leica GSI. Скачивание скриптов AutoCAD. Обработка файлов только на твоём устройстве.</p></div><span class="pill">v2.2 · Офлайн</span></section>
 
- <div class="tool-tabs" role="tablist" aria-label="Выбери конвертер">
+ <div class="tool-tabs" role="tablist" aria-label="Выбери инструмент">
   <button class="tool-tab active" type="button" data-tool="dxf" role="tab" aria-selected="true">📐 DXF → AutoCAD</button>
   <button class="tool-tab" type="button" data-tool="points" role="tab" aria-selected="false">📍 Точки → DXF</button>
   <button class="tool-tab" type="button" data-tool="gsi" role="tab" aria-selected="false">🛰️ GSI → Lixel GCP</button>
+  <button class="tool-tab" type="button" id="scripts-tab" data-tool="scripts" role="tab" aria-selected="false" aria-controls="scripts-mode">AutoCAD Scripts</button>
  </div>
  <div id="dxf-mode" class="tool-panel">
  <section id="drop" class="drop" aria-label="Загрузить файлы DXF"><div class="ico">📐</div><h2>Перетащи DXF-файлы сюда</h2><p>Или выбери их на компьютере. Можно загрузить несколько файлов одновременно.</p><label class="btn" for="pick">Выбрать DXF-файлы</label><input id="pick" type="file" accept=".dxf,application/dxf,text/plain" multiple></section>
@@ -113,6 +137,93 @@
   <details><summary>Как использовать в Lixel Studio</summary><ol><li>Загрузи GSI и проверь первые координаты в предпросмотре.</li><li>Если есть более точные внешние координаты контрольных точек, вставь их в поле выше.</li><li>Скачай CSV.</li><li>В Lixel Studio открой <code>Project Processing → Map Fusion → Coordinate Transformation</code> и загрузи файл опорных точек.</li><li>Перед трансформацией проверь совпадение имён точек и остаточные ошибки.</li></ol></details>
   <p class="foot">Все вычисления выполняются локально в браузере. По умолчанию используется масштаб ÷1000, проверенный на твоём Leica GSI. Если другой прибор экспортирует другой масштаб, его можно переключить вручную.</p>
  </div>
+
+ <section id="scripts-mode" class="tool-panel" hidden role="tabpanel" aria-labelledby="scripts-tab">
+  <div class="section-title scripts-title"><h2>AutoCAD Scripts</h2><span class="hint">8 файлов · 10 команд</span></div>
+  <div class="file scripts-install">
+    <h3>Как установить</h3>
+    <ol><li>Скачай нужный файл .lsp и сохрани его на компьютере.</li><li>В AutoCAD введи <code>APPLOAD</code>, выбери файл и нажми Load.</li><li>Введи указанную в карточке команду в командной строке.</li></ol>
+    <p class="hint">Сначала проверяй команды на копии DWG. Скрипты рассчитаны прежде всего на AutoCAD для Windows (ActiveX); совместимость с Mac и LT не гарантирована.</p>
+  </div>
+  <div class="script-list">
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>DOOR v5</h3><p class="script-desc">Создаёт дверной проём в линии стены по пунктирному образцу.</p><p class="script-commands"><code>DOOR</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/DOOR_v5.lsp" download="DOOR_v5.lsp" aria-label="Скачать DOOR_v5.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти DOOR и выбери LINE с нужным пунктирным типом линии.</li><li>Выбери линию стены (LINE), затем укажи начало и конец проёма.</li><li>При необходимости подтверди проекцию точек на стену. Повтори для других проёмов.</li><li>При выборе стены введи U для отмены последнего проёма в этой сессии или Enter для завершения.</li></ol>
+        <p class="script-note">Последняя сохранённая версия; после обновления ещё не проверялась на рабочем DWG.</p>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>FLOORHEIGHT</h3><p class="script-desc">Оставляет только относительную высоту в двухстрочных отметках пола, например +0.05.</p><p class="script-commands"><code>FLOORHEIGHT</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/FLOORHEIGHT.lsp" download="FLOORHEIGHT.lsp" aria-label="Скачать FLOORHEIGHT.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти FLOORHEIGHT.</li><li>Выдели нужные MTEXT на слое Points on grid. Первая строка должна содержать номер, вторая — числовую высоту.</li><li>Нажми Enter. Проверь число изменённых и пропущенных отметок.</li></ol>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>HEIGHTOFFSET v2</h3><p class="script-desc">Прибавляет заданную поправку к значениям высот TEXT/MTEXT; координаты Z не меняет.</p><p class="script-commands"><code>HEIGHTOFFSET</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/HEIGHTOFFSET_v2.lsp" download="HEIGHTOFFSET_v2.lsp" aria-label="Скачать HEIGHTOFFSET_v2.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти HEIGHTOFFSET.</li><li>Введи нужную поправку в метрах (со знаком).</li><li>Выдели числовые TEXT/MTEXT и нажми Enter. Проверь результат.</li></ol>
+        <p class="script-note">Всегда вводи поправку явно: встроенное значение 32.52 относится к старой работе.</p>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>HROT v1.0</h3><p class="script-desc">Поворачивает и выравнивает две высоты бордюра параллельно выбранному сегменту.</p><p class="script-commands"><code>HROT</code> · <code>HROTRESET</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/HROT.lsp" download="HROT.lsp" aria-label="Скачать HROT.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти HROT. Выбери два отдельных TEXT с выравниванием Middle Center.</li><li>Укажи прямой участок бордюра (LINE или прямой сегмент полилинии).</li><li>Щёлкни в сторону конца направления чтения или нажми Enter для автоматического направления.</li><li>Используй Flip, Swap, Distance, Position или Next/Exit. Для возврата отметок в исходное положение запусти HROTRESET и выдели их.</li></ol>
+        <p class="script-note">Последняя сохранённая версия; после обновления ещё не проверялась на рабочем DWG.</p>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>M1502EXPORT v2</h3><p class="script-desc">Сохраняет имена и координаты X/Y выбранных блоков M1502 в отсортированный TXT.</p><p class="script-commands"><code>M1502EXPORT</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/M1502EXPORT_v2.lsp" download="M1502EXPORT_v2.lsp" aria-label="Скачать M1502EXPORT_v2.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти M1502EXPORT и выдели блоки M1502.</li><li>Выбери номер атрибута, содержащего имя точки, и задай число знаков после запятой (по умолчанию 3).</li><li>Укажи путь к TXT. Строки имеют формат Name X Y, исходный чертёж не меняется.</li></ol>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>M1502TEXT</h3><p class="script-desc">Создаёт отдельные MTEXT-подписи с именем и координатами X/Y блоков M1502.</p><p class="script-commands"><code>M1502TEXT</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/M1502TEXT.lsp" download="M1502TEXT.lsp" aria-label="Скачать M1502TEXT.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти M1502TEXT и выдели блоки M1502.</li><li>Выбери атрибут имени точки и высоту текста.</li><li>Проверь новые подписи. Исходные блоки остаются в чертеже.</li></ol>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>MAPLETTERS v7</h3><p class="script-desc">Предпросмотр преобразования буквенных надписей в линии и диагностика текстов внутри блоков.</p><p class="script-commands"><code>MAPLETTERS7PREVIEW</code> · <code>MAPBLOCKCHECK7</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/MapLettersToLines_v7_preview.lsp" download="MapLettersToLines_v7_preview.lsp" aria-label="Скачать MapLettersToLines_v7_preview.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Открой отдельную копию DWG в Model. Для MAPLETTERS7PREVIEW нужны LISPSYS=1 и доступные Express Tools BURST/TXTEXP.</li><li>Запусти MAPBLOCKCHECK7 для создания диагностического TXT без изменения чертежа.</li><li>Запусти MAPLETTERS7PREVIEW и подтверди Yes, если работаешь именно с копией.</li><li>Проверь геометрию, шрифты, дубли и созданный отчёт рядом с DWG перед сохранением.</li></ol>
+        <p class="script-note">Это версия предпросмотра, а не финальный конвертер. Может создавать копии надписей/дубли. Не добавляй в автозагрузку.</p>
+      </details>
+    </article>
+    <article class="file script-card">
+      <div class="script-head">
+        <div class="script-info"><h3>ROTATEMARK</h3><p class="script-desc">Поворачивает составную отметку вокруг её собственного центра.</p><p class="script-commands"><code>ROTATEMARK</code></p></div>
+        <a class="btn script-download" href="scripts/autocad/RotateMarks.lsp" download="RotateMarks.lsp" aria-label="Скачать RotateMarks.lsp">↓ Скачать .LSP</a>
+      </div>
+      <details class="script-instructions"><summary>Инструкция</summary>
+        <ol><li>Запусти ROTATEMARK и выбери Relative (поворот на угол) или Align (выравнивание по заданному углу).</li><li>Введи угол в градусах. В режиме Align укажи разделительную линию отметки по запросу.</li><li>Выделяй по одной отметке целиком, затем укажи центр или прими найденный центр (Enter).</li><li>Повторяй для других отметок. Enter на пустом выборе завершает команду, U отменяет сессию.</li></ol>
+      </details>
+    </article>
+  </div>
+ </section>
 
 </main>
 <script>
@@ -506,7 +617,7 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
  document.querySelectorAll('[data-tool]').forEach(tab => tab.addEventListener('click', () => {
    const mode = tab.dataset.tool;
    document.querySelectorAll('[data-tool]').forEach(t => {t.classList.toggle('active',t.dataset.tool===mode);t.setAttribute('aria-selected',String(t.dataset.tool===mode));});
-   $('dxf-mode').hidden=mode!=='dxf'; $('points-mode').hidden=mode!=='points'; $('gsi-mode').hidden=mode!=='gsi';
+   $('dxf-mode').hidden=mode!=='dxf'; $('points-mode').hidden=mode!=='points'; $('gsi-mode').hidden=mode!=='gsi'; $('scripts-mode').hidden=mode!=='scripts';
  }));
  let current=null, completed=null;
  const aliases={
