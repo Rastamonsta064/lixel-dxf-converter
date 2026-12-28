@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lixel → AutoCAD · DXF + Heights + GSI Converter v1.8</title>
+<title>Lixel → AutoCAD · DXF + Heights + GSI Converter v2.0</title>
 <style>
 :root{color-scheme:light;--ink:#17202e;--sub:#657083;--edge:#e2e7ed;--bg:#f4f6fa;--accent:#2259cc;--pale:#eef4ff;--ok:#17693b;--warn:#97520d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:900px;margin:0 auto;padding:40px 20px 68px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-size:11px;font-weight:800}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:27px}h1{font-size:clamp(27px,5vw,40px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 10px}p{margin:0;color:var(--sub)}.pill{background:#e3eafa;color:#244ba2;padding:6px 10px;font-size:12px;border-radius:50px;white-space:nowrap;font-weight:700}.drop{border:2px dashed #a9bad6;background:#fff;border-radius:18px;padding:35px 22px;text-align:center;transition:.2s}.drop.over{border-color:var(--accent);background:var(--pale)}.drop .ico{font-size:31px;margin-bottom:8px}.drop h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}.drop p{margin-bottom:18px}input[type=file]{position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3;text-decoration:none}.btn:hover{filter:brightness(.94)}.btn.ghost{background:#fff;color:var(--ink);border-color:#d1d9e4}.btn:disabled{opacity:.45;cursor:not-allowed}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.section-title h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--sub)}.files{display:grid;gap:12px}.file{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:19px}.file-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.file-name{font-size:16px;font-weight:750;overflow-wrap:anywhere}.file-size{color:var(--sub);font-size:12px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tag{background:#f3f5f8;border:1px solid #edf0f3;border-radius:7px;padding:3px 8px;font-size:12px}.msg{font-size:13px;color:var(--sub);margin-top:10px}.msg.warning{color:var(--warn)}.msg.success{color:var(--ok)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.info{padding:18px;background:#fff;border:1px solid var(--edge);border-radius:12px}.info h3{font-size:15px;margin:0 0 7px}.info p{font-size:13px}.foot{font-size:12px;color:var(--sub);margin-top:22px}.empty{color:var(--sub);font-size:13px}code{background:#f0f3f7;border-radius:4px;padding:1px 4px}.downloadall{display:none}.file .bad{color:#b42318}details{margin-top:20px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:14px 18px}summary{font-weight:700;cursor:pointer}ol{padding-left:22px;color:var(--sub)}ol li{padding:3px 0}@media(max-width:600px){main{padding:28px 13px}.hero{display:block}.pill{display:inline-block;margin-top:13px}.card-grid{grid-template-columns:1fr}.drop{padding:25px 13px}}
@@ -14,7 +14,7 @@
 </head>
 <body>
 <main>
- <section class="hero"><div><div class="eyebrow">Локальная утилита · Без сервера</div><h1>Lixel → AutoCAD <small style="font-size:.32em;vertical-align:middle;color:#657083">v1.8</small></h1><p>Исправление DXF, преобразование высот в блоки M1502 и создание файлов опорных точек Lixel Studio из Leica GSI. Обработка файлов только на твоём устройстве.</p></div><span class="pill">v1.8 · Офлайн</span></section>
+ <section class="hero"><div><div class="eyebrow">Локальная утилита · Без сервера</div><h1>Lixel → AutoCAD <small style="font-size:.32em;vertical-align:middle;color:#657083">v2.0</small></h1><p>Исправление DXF, преобразование высот в блоки M1502 и создание файлов опорных точек Lixel Studio из Leica GSI. Обработка файлов только на твоём устройстве.</p></div><span class="pill">v2.0 · Офлайн</span></section>
 
  <div class="tool-tabs" role="tablist" aria-label="Выбери конвертер">
   <button class="tool-tab active" type="button" data-tool="dxf" role="tab" aria-selected="true">📐 DXF → AutoCAD</button>
@@ -43,7 +43,7 @@
     </div>
     <h2 class="settings-title" style="margin-top:21px">Настройки чертежа DXF</h2>
     <div class="fields pt-fields">
-     <label>Тип объектов<select id="pt-output"><option value="text">Только текст высоты (TEXT)</option><option value="block" selected>Блоки M1502</option></select></label><label>Формат точек<select id="pt-mode"><option value="2d">2D-план — объекты на высоте Z плана</option><option value="3d">3D — объекты на исходной высоте каждой точки</option></select></label>
+     <label>Формат точек<select id="pt-mode"><option value="2d">2D-план — объекты на высоте Z плана</option><option value="3d">3D — объекты на исходной высоте каждой точки</option></select></label>
      <label>Высота Z в 2D-плане (метры)<input type="number" id="pt-plan-z" value="0" step="any" inputmode="decimal"></label>
      <label>Подпись отметки<select id="pt-precision"><option value="2">2 знака (38.92) — рекомендуется</option><option value="3">3 знака (38.915)</option></select></label>
      <label>Высота текста (в единицах чертежа, обычно м)<input type="number" id="pt-text-size" value="0.45" step="0.05" min="0.05" max="25" inputmode="decimal"></label>
@@ -56,13 +56,17 @@
     <div class="msg" id="pt-ready" style="color:#17693b;margin-top:10px"></div>
     <div class="section-title"><h2>Предпросмотр точек</h2><span class="hint" id="pt-count"></span></div>
     <pre class="pt-preview" id="pt-preview" aria-label="Предпросмотр координат точек"></pre>
-    <div class="actions"><button class="btn" id="pt-download" type="button" disabled>Скачать DXF с блоками M1502</button></div>
+    <h2 class="settings-title" style="margin-top:20px">Выбери тип экспорта DXF</h2>
+    <label class="checkline"><input type="checkbox" id="pt-cross" checked> Показывать крестик точки (только для TEXT)</label>
+    <div class="fields" style="margin-top:10px"><label>Размер крестика (полная ширина, м)<input type="number" id="pt-cross-size" value="0.20" min="0.01" max="25" step="0.05"></label></div>
+    <p class="hint" style="margin-top:8px">Центр крестика — исходные X/Y. Подпись справа, без номера точки. При выключении крестика текст остаётся на исходных X/Y.</p>
+    <svg viewBox="0 0 300 65" width="300" style="max-width:100%;margin-top:10px;background:#141d2b;border-radius:8px" aria-label="Пример отметки"><g id="pt-cross-demo" stroke="#fff" stroke-width="1.5"><path d="M 25 32 H 45 M 35 22 V 42"/></g><text id="pt-cross-demo-text" x="53" y="37" fill="#fff" font-size="17" font-family="monospace">30.11</text></svg><div class="actions"><button class="btn" id="pt-download-text" type="button" disabled>Скачать DXF — только текст высоты (TEXT)</button><button class="btn ghost" id="pt-download" type="button" disabled>Скачать DXF — блоки M1502</button></div><p class="hint" style="margin-top:8px">TEXT — высоты с необязательным крестиком, без номеров и блоков. M1502 — блоки с атрибутами.</p>
   </section>
   <div class="card-grid">
-   <section class="info"><h3>Блоки M1502 вместо TEXT</h3><p>Все точки записываются как <code>INSERT M1502</code> на слое <code>M1502</code>. У каждого блока атрибуты <code>HEIGHT</code> (видимая отметка), <code>MARK</code> и <code>NAME</code> (по умолчанию скрыты).</p></section>
-   <section class="info"><h3>Точность сохраняется</h3><p>Координаты X/Y и высоты Z в 3D сохраняются без округления. В 2D исходная Z дополнительно хранится в расширенных данных блока (<code>LIXEL_SOURCE</code>). Выбор 2/3 знаков меняет только атрибут HEIGHT.</p></section>
+   <section class="info"><h3>Два формата экспорта</h3><p>В режиме TEXT создаются только подписи высот. В режиме M1502 точки записываются как <code>INSERT M1502</code> на слое <code>M1502</code>. У каждого блока атрибуты <code>HEIGHT</code> (видимая отметка), <code>MARK</code> и <code>NAME</code> (по умолчанию скрыты).</p></section>
+   <section class="info"><h3>Точность сохраняется</h3><p>Координаты X/Y и высоты Z в 3D сохраняются без округления. В 2D исходная Z дополнительно хранится в расширенных данных блока (<code>LIXEL_SOURCE</code>). Выбор 2/3 знаков меняет только видимую подпись.</p></section>
   </div>
-  <details><summary>Как перенести точки в существующий DWG</summary><ol><li>Выбери 2D, если работаешь в плане, или 3D для точек с исходной высотой.</li><li>Скачай DXF и открой в AutoCAD. Выбери одну отметку: в свойствах должно быть <code>Block Reference</code>, имя <code>M1502</code>. Командой <code>EATTEDIT</code> можно изменить атрибут <code>HEIGHT</code>.</li><li>Чтобы перенести в свой чертёж: <code>COPYBASE</code> с базой <code>0,0,0</code> → выделить все → в основном DWG <code>PASTECLIP</code> в <code>0,0,0</code>. Проверь WCS и одинаковые единицы (метры).</li><li>Для отображения номеров выбери режим «Показывать в блоке» до экспорта.</li></ol></details>
+  <details><summary>Как перенести точки в существующий DWG</summary><ol><li>Выбери 2D, если работаешь в плане, или 3D для точек с исходной высотой.</li><li>Скачай DXF и открой в AutoCAD. Выбери одну отметку: для TEXT в свойствах будет Text, для M1502 — <code>Block Reference</code>, имя <code>M1502</code>. Командой <code>EATTEDIT</code> можно изменить атрибут <code>HEIGHT</code>.</li><li>Чтобы перенести в свой чертёж: <code>COPYBASE</code> с базой <code>0,0,0</code> → выделить все → в основном DWG <code>PASTECLIP</code> в <code>0,0,0</code>. Проверь WCS и одинаковые единицы (метры).</li><li>Для отображения номеров выбери режим «Показывать в блоке» до экспорта.</li></ol></details>
   <p class="foot">Без загрузки файлов на сервер. Блок M1502 создаётся с правильными именем и атрибутами HEIGHT / MARK / NAME, но его упрощённый графический символ может отличаться от официальной библиотеки GEOMAVAT. Для точного соответствия офисному шаблону нужен исходный блок M1502. Перед сдачей карты проверь несколько точек в AutoCAD.</p>
  </div>
 
@@ -269,22 +273,36 @@ const DXF = (()=>{
   if(!rows.length||rows.length>25000)throw Error('Неверное количество точек.');
   const th=Number(opts.textHeight),planZ=Number(opts.planZ);
   if(!Number.isFinite(th)||th<0.05||th>25||!Number.isFinite(planZ)||!['2d','3d'].includes(opts.mode))throw Error('Неверные настройки текста.');
+  const cross=opts.cross===true,size=Number(opts.crossSize);
+  if(cross&&(!Number.isFinite(size)||size<0.01||size>25))throw Error('Размер крестика: от 0.01 до 25 м.');
   const output=parse(atob(M1502_TEMPLATE_B64)),nextHandle=safeHandle(output),owner=ownerOfModelspace(output);
   const ent=sectionRange(output,'ENTITIES');if(!ent||ent[0]!==ent[1])throw Error('Шаблон содержит объекты.');
   const elements=[],p=(c,v)=>elements.push(pair(c,v)),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  const include=xyz=>xyz.forEach((v,i)=>{lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)});
+  function line(a,b){p(0,'LINE');p(5,nextHandle());p(330,owner);p(100,'AcDbEntity');p(8,'0');p(100,'AcDbLine');a.forEach((v,i)=>p(10+i*10,v));b.forEach((v,i)=>p(11+i*10,v));include(a);include(b);}
   for(const row of rows){
     const xyz=[Number(row.x),Number(row.y),opts.mode==='2d'?planZ:Number(row.z)];
     if(!xyz.every(Number.isFinite)||!/^[-+]?\d+\.\d+$/.test(row.label))throw Error('Неверная координата или отметка.');
+    const [x,y,z]=xyz,half=cross?size/2:0;
+    const tx=cross?x+half+th*0.25:row.x,ty=cross?y-th*0.5:row.y;
+    if(cross){line([x-half,y,z],[x+half,y,z]);line([x,y-half,z],[x,y+half,z]);}
     p(0,'TEXT');p(5,nextHandle());p(330,owner);p(100,'AcDbEntity');p(8,'0');p(100,'AcDbText');
-    p(10,row.x);p(20,row.y);p(30,opts.mode==='2d'?planZ:row.z);p(40,th);p(1,row.label);p(50,0);p(7,'STANDARD');p(100,'AcDbText');p(73,0);
-    xyz.forEach((v,i)=>{lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)});
+    p(10,tx);p(20,ty);p(30,opts.mode==='2d'?planZ:row.z);p(40,th);p(1,row.label);p(50,0);p(7,'STANDARD');p(100,'AcDbText');p(73,0);
+    include(xyz);include([Number(tx),Number(ty),z]);
   }
-  output.splice(ent[0],0,...elements);
+  for(let i=0;i<elements.length;i+=8000)output.splice(ent[0]+i,0,...elements.slice(i,i+8000));
   replaceHeaderVariable(output,'$EXTMIN',lo);replaceHeaderVariable(output,'$EXTMAX',hi);
   const header=sectionRange(output,'HEADER'),seed=nextHandle();
   for(let i=header[0];i<header[1]-1;i++)if(output[i].c===9&&output[i].v==='$HANDSEED'&&output[i+1].c===5){output[i+1].v=seed;break;}
   const result=entities(output);
-  if(result.length!==rows.length||result.some((e,i)=>e.type!=='TEXT'||groupValue(e.groups,1)!==rows[i].label||Number(groupValue(e.groups,10))!==Number(rows[i].x)||Number(groupValue(e.groups,20))!==Number(rows[i].y)||Number(groupValue(e.groups,30))!==(opts.mode==='2d'?planZ:Number(rows[i].z))))throw Error('Проверка экспорта TEXT не пройдена.');
+  const texts=result.filter(e=>e.type==='TEXT'),lines=result.filter(e=>e.type==='LINE');
+  if(texts.length!==rows.length||lines.length!==(cross?rows.length*2:0)||result.length!==texts.length+lines.length)throw Error('Неверное число объектов DXF.');
+  const close=(a,b)=>Math.abs(Number(a)-Number(b))<1e-8;
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i],x=Number(row.x),y=Number(row.y),z=opts.mode==='2d'?planZ:Number(row.z),half=cross?size/2:0,e=texts[i];
+    if(groupValue(e.groups,1)!==row.label||!close(groupValue(e.groups,10),cross?x+half+th*0.25:x)||!close(groupValue(e.groups,20),cross?y-th*0.5:y)||!close(groupValue(e.groups,30),z))throw Error('Проверка экспорта TEXT не пройдена.');
+    if(cross){const expected=[[x-half,y,z,x+half,y,z],[x,y-half,z,x,y+half,z]];for(let j=0;j<2;j++){const g=lines[i*2+j].groups;if(![10,20,30,11,21,31].every((c,k)=>close(groupValue(g,c),expected[j][k])))throw Error('Ошибка координат крестика.');}}
+  }
   return serialize(output);
  }
  function heightDxf(rows,opts){
@@ -493,23 +511,26 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
    const planZ=Number(String($('pt-plan-z').value).replace(',','.'));
    if(!Number.isFinite(planZ)||$('pt-plan-z').value.trim()==='')throw Error('Введи числовое значение высоты 2D-плана.');
    const textHeight=Number($('pt-text-size').value);
-   const settings={mode:$('pt-mode').value,planZ,textHeight,numbers:$('pt-numbers').value,output:$('pt-output').value};
+   const settings={mode:$('pt-mode').value,planZ,textHeight,numbers:$('pt-numbers').value,cross:$('pt-cross').checked,crossSize:Number($('pt-cross-size').value)};
    if(!Number.isFinite(textHeight)||textHeight<0.05||textHeight>25)throw Error('Высота текста должна быть в диапазоне 0.05–25.');
    return {rows,settings,places};
  }
  function refresh(){
    $('pt-error').textContent='';$('pt-ready').textContent='';$('pt-preview').textContent='';$('pt-count').textContent='';
-   $('pt-download').disabled=true;completed=null;
+   $('pt-download').disabled=true;$('pt-download-text').disabled=true;completed=null;
+   const cross=$('pt-cross').checked;
+   $('pt-cross-size').disabled=!cross;
+   $('pt-cross-demo').style.display=cross?'':'none';
+   $('pt-cross-demo-text').setAttribute('x',cross?'53':'35');
+   $('pt-cross-demo-text').textContent=$('pt-precision').value==='3'?'30.106':'30.11';
+   $('pt-download-text').textContent=cross?'Скачать DXF — текст + крестики':'Скачать DXF — только текст высоты (TEXT)';
    if(!current)return;
    try{
      completed=assemble(current);
      $('pt-preview').textContent=completed.rows.slice(0,10).map(r=>r.name+'    X='+r.x+'    Y='+r.y+'    Z='+r.z+'    → '+r.label).join('\n')+(completed.rows.length>10?'\n…':'');
      $('pt-count').textContent=completed.rows.length+' точек';
-     const onlyText=completed.settings.output==='text';
-     $('pt-numbers').disabled=onlyText;
-     $('pt-download').textContent=onlyText?'Скачать DXF — только текст высоты':'Скачать DXF с блоками M1502';
-     $('pt-ready').textContent='Готово: '+completed.rows.length+(onlyText?' объектов TEXT, только отметки высоты.':' блоков M1502.')+' Точность подписи: '+completed.places+' знака. X/Y не округляются.';
-     $('pt-download').disabled=false;
+     $('pt-ready').textContent='Готово: '+completed.rows.length+' точек. Выбери TEXT или M1502 ниже. Точность подписи: '+completed.places+' знака. X/Y не округляются.';
+     $('pt-download').disabled=false;$('pt-download-text').disabled=false;
      $('pt-plan-z').disabled=$('pt-mode').value==='3d';
    }catch(e){$('pt-error').textContent='Ошибка: '+e.message;}
  }
@@ -530,17 +551,18 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');selectFile(e.dataTransfer?.files?.[0]);});
- for(const id of ['pt-map-name','pt-map-x','pt-map-y','pt-map-z','pt-precision','pt-naming','pt-offset-apply','pt-mode','pt-plan-z','pt-text-size','pt-numbers','pt-output'])$(id).addEventListener('change',refresh);
- $('pt-download').addEventListener('click',()=>{
+ for(const id of ['pt-map-name','pt-map-x','pt-map-y','pt-map-z','pt-precision','pt-naming','pt-offset-apply','pt-mode','pt-plan-z','pt-text-size','pt-numbers','pt-cross','pt-cross-size'])$(id).addEventListener('change',refresh);
+ function exportPoints(onlyText){
    if(!completed)return;
    try{
-     const onlyText=completed.settings.output==='text';
      const result=(onlyText?DXF.textHeightDxf:DXF.heightDxf)(completed.rows,completed.settings);
      const mode=completed.settings.mode.toUpperCase();
-     const filename=$('pt-filename').textContent.replace(/\.[^.]+$/,'')+(onlyText?'_HEIGHT_TEXT_':'_M1502_')+mode+'.dxf';
-     download(filename,result);$('pt-ready').textContent='Скачан '+filename+' — '+completed.rows.length+(onlyText?' объектов TEXT.':' блоков M1502 с атрибутами HEIGHT/MARK/NAME.');
+     const filename=$('pt-filename').textContent.replace(/\.[^.]+$/,'')+(onlyText?(completed.settings.cross?'_HEIGHT_CROSS_':'_HEIGHT_TEXT_'):'_M1502_')+mode+'.dxf';
+     download(filename,result);$('pt-ready').textContent='Скачан '+filename+' — '+completed.rows.length+(onlyText?(completed.settings.cross?' отметок TEXT с крестиками.':' объектов TEXT.'):' блоков M1502 с атрибутами HEIGHT/MARK/NAME.');
    }catch(e){$('pt-error').textContent='Ошибка создания DXF: '+e.message;}
- });
+ }
+ $('pt-download-text').addEventListener('click',()=>exportPoints(true));
+ $('pt-download').addEventListener('click',()=>exportPoints(false));
 })();
 </script>
 
