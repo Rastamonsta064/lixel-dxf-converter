@@ -1,231 +1,673 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lixel → AutoCAD · DXF + Heights + GSI Converter + AutoLISP v2.2</title>
-<style>
-:root{color-scheme:light;--ink:#17202e;--sub:#657083;--edge:#e2e7ed;--bg:#f4f6fa;--accent:#2259cc;--pale:#eef4ff;--ok:#17693b;--warn:#97520d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:900px;margin:0 auto;padding:40px 20px 68px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-size:11px;font-weight:800}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:27px}h1{font-size:clamp(27px,5vw,40px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 10px}p{margin:0;color:var(--sub)}.pill{background:#e3eafa;color:#244ba2;padding:6px 10px;font-size:12px;border-radius:50px;white-space:nowrap;font-weight:700}.drop{border:2px dashed #a9bad6;background:#fff;border-radius:18px;padding:35px 22px;text-align:center;transition:.2s}.drop.over{border-color:var(--accent);background:var(--pale)}.drop .ico{font-size:31px;margin-bottom:8px}.drop h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}.drop p{margin-bottom:18px}input[type=file]{position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3;text-decoration:none}.btn:hover{filter:brightness(.94)}.btn.ghost{background:#fff;color:var(--ink);border-color:#d1d9e4}.btn:disabled{opacity:.45;cursor:not-allowed}.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.section-title h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--sub)}.files{display:grid;gap:12px}.file{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:19px}.file-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.file-name{font-size:16px;font-weight:750;overflow-wrap:anywhere}.file-size{color:var(--sub);font-size:12px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tag{background:#f3f5f8;border:1px solid #edf0f3;border-radius:7px;padding:3px 8px;font-size:12px}.msg{font-size:13px;color:var(--sub);margin-top:10px}.msg.warning{color:var(--warn)}.msg.success{color:var(--ok)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.info{padding:18px;background:#fff;border:1px solid var(--edge);border-radius:12px}.info h3{font-size:15px;margin:0 0 7px}.info p{font-size:13px}.foot{font-size:12px;color:var(--sub);margin-top:22px}.empty{color:var(--sub);font-size:13px}code{background:#f0f3f7;border-radius:4px;padding:1px 4px}.downloadall{display:none}.file .bad{color:#b42318}details{margin-top:20px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:14px 18px}summary{font-weight:700;cursor:pointer}ol{padding-left:22px;color:var(--sub)}ol li{padding:3px 0}@media(max-width:600px){main{padding:28px 13px}.hero{display:block}.pill{display:inline-block;margin-top:13px}.card-grid{grid-template-columns:1fr}.drop{padding:25px 13px}}
-
-.tool-tabs{display:flex;gap:8px;background:#e7edf7;padding:5px;border-radius:12px;margin:0 0 18px}.tool-tab{flex:1;background:transparent;border:0;border-radius:8px;padding:12px 10px;color:#4e617d;font-size:15px;font-weight:700;cursor:pointer}.tool-tab.active{background:#fff;color:#194bb3;box-shadow:0 1px 6px #17202e15}.tool-panel[hidden],#pt-file-info[hidden],#pt-settings[hidden]{display:none!important}.settings-title{font-size:17px;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#4d5b6f}.fields select,.fields input[type="number"]{width:100%;min-width:0;padding:10px;border:1px solid #cbd4df;background:#fff;border-radius:8px;color:var(--ink);font-size:14px}.checkline{display:flex;gap:9px;align-items:center;margin-top:15px;font-size:14px;color:var(--ink);font-weight:600;cursor:pointer}.checkline input{width:17px;height:17px}.pt-preview{white-space:pre;overflow-x:auto;max-height:260px;background:#141d2b;color:#d1f4d9;border-radius:10px;padding:16px 13px;font-size:13px;line-height:1.6;tab-size:4}.pt-settings .bad{color:#b42318}.pt-settings .success{color:#17693b}@media(max-width:600px){.fields{grid-template-columns:1fr}.tool-tab{font-size:13px;padding:10px 5px}}
-
-.gsi-textarea{width:100%;min-height:145px;resize:vertical;padding:11px 12px;border:1px solid #cbd4df;border-radius:8px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff}.gsi-check{white-space:pre-wrap}.gsi-fields select{width:100%;min-width:0;padding:10px;border:1px solid #cbd4df;background:#fff;border-radius:8px;color:var(--ink);font-size:14px}
-
-/* Individual AutoLISP downloads */
-.scripts-title{margin-top:24px}
-.scripts-install h3,.script-info h3{font-size:17px;margin:0 0 4px;line-height:1.35}
-.scripts-install{margin-bottom:14px}.scripts-install ol{margin:8px 0 10px}
-.script-list{display:grid;gap:10px}
-.script-card{padding:17px 19px}
-.script-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.script-info{min-width:0;flex:1}
-.script-desc{font-size:14px;line-height:1.45}
-.script-commands{font-size:12px;margin-top:7px;color:#4e617d;overflow-wrap:anywhere}
-.script-download{white-space:nowrap;flex-shrink:0}
-.script-instructions{margin-top:12px;padding:11px 12px;border-radius:8px;background:#f8fafc}
-.script-instructions summary{font-size:13px;color:var(--ink)}
-.script-instructions ol{margin:9px 0 0;padding-left:22px;font-size:13px}
-.script-note{font-size:13px;margin-top:9px;color:var(--warn)}
-@media(max-width:600px){
- .tool-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tool-tab{min-width:0}
- .script-card{padding:14px}.script-head{gap:10px}.script-download{font-size:12px;padding:9px 10px}
- .script-info h3{font-size:16px}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Survey Tools · Lixel → AutoCAD · DXF, GSI и AutoLISP v2.3</title>
+<script>
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+const themeKey='survey-tools.theme';
+let preferredTheme;
+try { preferredTheme=localStorage.getItem(themeKey); } catch {}
+function setTheme(){
+ const chosen=['light','dark'].includes(preferredTheme)?preferredTheme:systemTheme.matches?'dark':'light';
+ document.documentElement.dataset.theme=chosen;
+ document.querySelectorAll('[data-scheme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scheme===chosen)));
 }
-@media(max-width:360px){.script-head{flex-wrap:wrap}.script-download{width:100%}}
-
+setTheme();
+</script>
+<style>:root{color-scheme:light;--bg:#f2f5f9;--panel:#fff;--ink:#17263c;--sub:#50627a;--edge:#d7e0eb;--control:#788aa2;--input:white;--accent:#1d56ce;--on:#fff;--tint:#eaf1ff;--ok:#06724e;--good:#e3f6ef;--warn:#93520b;--amber:#fff2d9;--err:#b42635;--rose:#fdebeb;--teal:#4ae3de;--mono:ui-monospace,Consolas,monospace;--gap:16px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101927;--panel:#192638;--ink:#ebf2fc;--sub:#b5c5dc;--edge:#344860;--control:#7188a6;--input:#101927;--accent:#82b4ff;--on:#0d203b;--tint:#233d60;--ok:#69e4b6;--good:#103d36;--warn:#ffd487;--amber:#49361f;--err:#ffabb8;--rose:#4d2433}
+*{box-sizing:border-box}
+[hidden],input[type=file],.drop:not(.loaded) .change,.loaded .initial,.loaded .welcome,.loaded .plan,.loaded+.tips,.actions>div:empty,.bad:empty,.warning:empty,.success:empty{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{line-height:1.25;font-weight:700;letter-spacing:-.02em}
+h2{font-size:18px}h3{font-size:15px}
+.wrap{width:calc(100% - 48px);max-width:1480px;margin:auto}
+main.wrap{padding:var(--gap) 0 max(var(--gap),env(safe-area-inset-bottom))}
+.icon{width:18px;height:18px;flex:none}
+button,a,select,input,textarea{font:inherit;color:inherit}
+button,a.btn,summary,label.check,select,input[type=checkbox]{cursor:pointer}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;background:none;border:0;padding:0;text-decoration:none}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header :focus-visible{outline-color:var(--teal);outline-offset:-3px}
+header{background:#122038;color:white}
+.bar,nav,h1,.utils,.switch,.row,.buttons,.meta,.check,.file-row{display:flex;align-items:center}
+.bar{min-height:56px;gap:clamp(16px,3vw,54px)}
+h1{font-size:19px;gap:10px;white-space:nowrap}
+h1 .icon{color:var(--teal);width:29px;height:29px}
+nav{align-self:stretch;gap:6px}
+nav button{height:100%;padding:0 clamp(9px,1vw,18px);color:#bfcee1;white-space:nowrap;font-size:15px}
+nav button:hover,#guide:hover,.switch button:hover{background:#243a57;color:white}
+nav button[aria-selected=true]{color:white;box-shadow:inset 0 -3px var(--teal)}
+.utils{margin-left:auto;gap:16px;font-size:13px;color:#ccdaef}
+.version{font-family:var(--mono)}
+.switch{padding:3px;background:#243a57;border:1px solid #607994;border-radius:9px}
+.switch button{width:36px;height:30px;border-radius:6px}
+.switch [aria-pressed=true]{background:var(--teal);color:#122038}
+.switch [aria-pressed=true]:focus-visible{outline-color:#122038}
+#guide{color:white;min-height:38px;padding:0 5px;border-radius:6px}
+.panel,.drop,.tips>div{background:var(--panel);border:1px solid var(--edge);border-radius:11px;min-width:0}
+.drop{position:relative;overflow:hidden;display:flex;align-items:flex-start;flex-direction:column;border:1.5px dashed var(--control);padding:clamp(30px,5vw,74px);gap:24px}
+.welcome{width:58%;max-width:560px}
+.welcome h2{font-size:clamp(25px,2.45vw,36px);margin-bottom:10px;letter-spacing:-.035em}
+.welcome p,.tips p,.hint,small,.row span,.meta span,#gsi-duplicates,.file-row span,.script-desc,.help p{color:var(--sub)}
+.welcome p{font-size:16px;line-height:1.6}
+.plan{position:absolute;right:0;top:0;color:var(--accent);width:42%;height:100%;pointer-events:none;background-image:radial-gradient(var(--edge) 1px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent,#000 18%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.drop:not(.loaded),.tips{max-width:1100px;margin-left:auto;margin-right:auto}
+.drop:not(.loaded){margin-top:clamp(12px,9vh,112px)}
+.tips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--gap);margin-top:var(--gap)}
+.tips>div{padding:20px}.tips h3{font-size:16px;margin-bottom:6px}
+.tips p{font-size:14px;line-height:1.5}
+.btn{background:var(--accent);color:var(--on);border-radius:7px;min-height:38px;padding:8px 16px;border:1px solid transparent}
+.ghost,.loaded .btn{border-color:var(--control);background:var(--panel);color:var(--accent)}
+.btn:enabled:hover,a.btn:hover{box-shadow:inset 0 0 0 40px #7088ac28}
+.btn.ghost:hover,.loaded .btn:hover{border-color:var(--accent);background:var(--tint)}
+.choose{font-size:15px;min-height:43px;padding-inline:20px}
+.loaded{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border:1px solid var(--edge);margin-bottom:var(--gap)}
+.loaded .change{display:inline}.loaded .choose{min-height:36px;font-size:14px;flex:none}
+.meta{min-width:0}.meta .icon{color:var(--accent)}
+.meta b,.file h3,.script-commands,.help,.actions{overflow-wrap:anywhere}
+.meta span{font-size:14px}
+.drop.over{border-color:var(--accent);background:var(--tint)}
+.panel{padding:18px 20px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(448px,1fr);gap:var(--gap)}
+#gsi-settings{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr)}
+.workspace>.panel,.stack,.actions{display:flex;flex-direction:column;gap:14px}
+.workspace>.panel{min-height:clamp(455px,calc(100vh - 160px),570px)}
+.row{justify-content:space-between;gap:10px;min-height:24px}
+.row span,small,.hint,#sample-hint,.offset,.link,#gsi-duplicates,.installation span,.file-row span,.stats{font-size:13px}
+.link{color:var(--accent);min-height:26px}
+.link:hover{text-decoration:underline}
+.fields,.specific{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.geometry{grid-template-columns:1fr 1fr 1.1fr;border-bottom:1px solid var(--edge);padding-bottom:16px}
+label,.caption{display:block;font-weight:600;font-size:13px;color:var(--sub);min-width:0}
+input:not([type=checkbox]),select,textarea,.seg{display:block;width:100%;height:37px;margin-top:5px;font-size:14px;font-weight:400;background:var(--input);border:1px solid var(--control);color:var(--ink);border-radius:6px;padding:0 10px}
+input:disabled,select:disabled{opacity:.58}
+input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.check{gap:9px;min-height:24px;color:var(--ink);font-size:14px}
+textarea{font:14px/1.65 var(--mono);padding:10px;min-height:90px;resize:vertical;margin:0}
+.seg{display:flex;background:var(--bg);border-color:var(--edge);margin:0;padding:2px;gap:3px}
+.caption+.seg{margin-top:5px}
+.seg button{flex:1;color:var(--sub);border-radius:5px}
+.seg button[aria-pressed=true]{background:var(--tint);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg button:hover{color:var(--accent)}
+.stack{gap:10px}
+.specific{align-items:center;gap:16px;flex:1}
+.sample{text-align:center;color:var(--sub);min-width:0}
+.drawing{display:grid;place-items:center;background-color:#142438;background-image:radial-gradient(#35516d .8px,transparent 1px);background-size:16px 16px;height:138px;border:1px solid var(--edge);border-radius:8px;margin-bottom:7px;overflow:auto}
+.drawing svg{width:100%;max-height:135px}
+#block-demo{font:23px var(--mono);color:#fff}
+#block-name{display:block;font-size:15px;color:var(--teal);overflow-wrap:anywhere}
+#map-summary,#maps,#gsi-settings .fields{border-bottom:1px solid var(--edge);padding:6px 0 15px}
+#map-summary{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sub);font:14px/1.5 var(--mono)}
+.scroll{overflow:auto;border-radius:6px;scrollbar-width:thin;max-width:100%;max-height:clamp(145px,calc(100vh - 416px),317px)}
+#maps:not([hidden])~.scroll{max-height:clamp(108px,calc(100vh - 493px),235px)}
+#gsi-preview{max-height:clamp(140px,calc(100vh - 410px),330px)}
+#gsi-check{max-height:clamp(100px,calc(100vh - 543px),165px);margin-top:8px}
+table{border-spacing:0;width:100%;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;border-bottom:1px solid var(--edge)}
+th{font-size:13px;font-weight:600;color:var(--sub);background:var(--bg);position:sticky;top:0;z-index:1}
+td{font:14px/1.42 var(--mono)}
+#pt-preview td:last-child,#gsi-check td:last-child{color:var(--accent)}
+.offset,.stats{background:var(--bg);border-radius:7px;padding:10px 14px;color:var(--sub)}
+.offset,.actions{margin-top:auto}
+.offset span{display:block;margin-top:3px;overflow-wrap:anywhere}
+.actions{gap:7px}.buttons{gap:10px}.actions .btn{min-height:40px;flex:1}
+#gsi-download-csv{flex:1.6}
+#pt-state:not(:empty),.success,.bad,.warning:not(:empty),#gsi-duplicates.warning{padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+#pt-state:not(:empty),.success{background:var(--good);color:var(--ok)}
+#pt-state:not(:empty){padding:4px 12px;font-weight:600}
+.warning:not(:empty),#gsi-duplicates.warning{background:var(--amber);color:var(--warn)}
+.bad{background:var(--rose);color:var(--err)}
+#results{padding-bottom:6px}
+.file{padding:14px 0;border-top:1px solid var(--edge)}
+#files{margin-top:14px}
+.file-row{gap:18px;justify-content:space-between}
+.file-row>div:first-child{flex:1}
+.file-row span{min-width:9%}.file-row b{color:var(--ink)}
+.file-row .buttons{margin-left:4%}
+.file>div:not(:first-child):not(:empty){margin-top:10px}
+.stats{white-space:pre-wrap;font:13px/1.75 var(--mono);overflow-wrap:anywhere}
+.installation{margin-bottom:var(--gap);padding:12px 18px}
+.installation summary{display:flex;align-items:center;gap:24px;min-height:28px;list-style:none}
+.installation summary::-webkit-details-marker{display:none}
+.installation b{margin-left:auto;color:var(--accent);font-size:14px}
+.instruction:after,.installation b:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px 5px}
+.instruction[aria-expanded=true]:after,.installation[open] b:after{transform:rotate(225deg);margin-bottom:-4px}
+.catalog{padding:10px 14px}
+.cols{display:grid;grid-template-columns:1.1fr 1.55fr minmax(0,3fr) 114px 148px;gap:12px;align-items:center;padding:7px 12px}
+.cols+article{border-bottom:1px solid var(--edge)}
+.cols:last-child{border:0}
+.heading,.cols details{background:var(--bg);border-radius:6px;font-size:13px;color:var(--sub);font-weight:600;padding-block:10px}
+.cols .btn{padding:6px 9px;min-height:36px}
+.cols .link{justify-self:start}
+.script-commands code{display:inline-block;font-size:13px}
+.script-desc{font-size:14px}
+.cols details{grid-column:1/-1;font-weight:400;color:var(--ink);padding:12px 18px;font-size:14px}
+.cols summary{display:none}
+.script-note,.foot{color:var(--sub);font-size:14px}
+ol{padding-left:22px;margin:10px 0}
+li+li{margin-top:5px}
+.modal{overflow:hidden}
+#shade{position:fixed;inset:0;z-index:10;background:#08142b88;display:grid;place-items:center;padding:15px}
+.help{width: min(650px,100%);max-height:88vh;overflow:auto;padding:0 24px 22px}
+.help .row{position:sticky;top:0;background:var(--panel);padding:10px 0;border-bottom:1px solid var(--edge)}
+#close{height:40px;width:40px;color:var(--accent)}
+.help p,.help details,.help h3{margin-top:12px}.help summary{font-weight:600}
+@media(max-width:1290px){
+ .local{display:none}
+ .cols{grid-template-columns:155px 175px 1fr 108px 132px;gap:9px}
+ .file-row .buttons{margin-left:0}
+}
+@media(max-width:1130px){
+ .bar{gap:14px}.utils{gap:9px}nav button{font-size:14px;padding:0 8px}
+ #guide span,.version{display:none}
+ .panel{padding:14px}
+ .file-row{flex-wrap:wrap}.file-row .buttons{width:100%}
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(423px,.9fr)}
+ #gsi-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols{padding:8px 5px}
+ .catalog{padding:8px}
+ .cols .btn{font-size:13px}
+}
+@media(max-width:990px){
+ .bar{flex-wrap:wrap;gap:0;padding-top:8px}
+ nav{order:3;width:100%;height:46px}
+ nav button{flex:1}
+ #guide span,.version{display:inline}
+ .wrap{width:calc(100% - 32px)}
+ .workspace,#gsi-settings{grid-template-columns:minmax(0,1fr)}
+ .workspace>.panel{min-height:auto}
+ #pt-preview,#gsi-preview{max-height:190px}
+ .cols{grid-template-columns:minmax(0,1fr) 130px 140px;gap:5px 12px;padding:14px}
+ .heading{display:none}
+ .script-commands,.script-desc{grid-column:1}
+ .cols button{grid-column:2;grid-row:1/3}
+ .cols .btn{grid-column:3;grid-row:1/3}
+ .script-desc{grid-column:1/-1}
+ .meta{flex-wrap:wrap;gap:4px 10px}
+ .meta span{width:100%}
+ .installation summary{gap:12px}
+ .installation b{white-space:nowrap}
+}
+@media(max-height:710px) and (min-width:991px){
+ :root{--gap:12px}
+ .workspace>.panel{gap:11px;min-height:clamp(423px,calc(100vh - 148px),526px);padding-block:14px}
+ .geometry{padding-bottom:12px}
+ .stack{gap:8px}
+ th,td{padding-block:7px}
+ .cols{padding-block:6px}
+}
+@media(max-width:759px){
+ :root{--gap:12px}
+ .wrap{width:calc(100% - 24px)}
+ nav{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:2px;padding-block:5px 9px}
+ nav button{min-height:44px;border-radius:7px;padding:3px}
+ nav button[aria-selected=true]{box-shadow:none;background:#23436a;color:var(--teal)}
+ h1{font-size:17px;gap:6px}h1 .icon{width:24px}
+ .version,.plan,.installation span{display:none}
+ .switch{padding:0}.switch button,#guide{min-width:44px;height:44px}
+ .tips{grid-auto-flow:row;gap:8px}
+ .tips>div{padding:14px}
+ .tips h3{font-size:15px;margin-bottom:3px}
+ .welcome{width:100%}
+ .welcome p{font-size:15px}
+ .drop:not(.loaded){margin-top:0;padding:24px 18px}
+ .drop .choose{width:100%;min-height:44px}
+ .loaded{padding:10px 12px;align-items:start}
+ .loaded .choose{width:auto;padding:6px 10px}
+ .loaded .icon{display:none}
+ .meta span{font-size:13px}
+ .btn,.link,.seg,.check,.actions .btn,.cols .btn,input:not([type=checkbox]),select,.installation summary{min-height:44px}
+ .seg{height:46px;padding:0}
+ .seg button{height:44px}
+ input:not([type=checkbox]),select,textarea{font-size:16px}
+ .geometry{grid-template-columns:1.15fr .85fr 1fr;gap:7px}
+ select,input:not([type=checkbox]){padding-inline:6px}
+ .data .row{flex-wrap:wrap;gap:4px}
+ .row h2{font-size:17px}
+ .workspace>.panel{gap:10px}
+ .specific{grid-template-columns:minmax(0,1fr);gap:10px}
+ .drawing{height:104px}.drawing svg{height:100px}
+ .export{padding-bottom:0}
+ .actions{position:sticky;bottom:0;z-index:2;background:var(--panel);padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+ .actions .btn{padding-inline:6px;font-size:14px}
+ .keyboard .actions{position:static}
+ #gsi-settings .fields{grid-template-columns:minmax(0,1fr)}
+ .file-row{gap:8px 16px}
+ .file-row>div:first-child{flex-basis:100%}
+ .file-row .buttons{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+ .file-row .btn{height:100%;padding-inline:5px}
+ .catalog{padding:0 6px}
+ .cols{grid-template-columns:1fr 144px;padding:12px 8px;gap:7px}
+ .cols h3,.cols .script-commands{grid-column:1/-1}
+ .cols button,.cols .btn{grid-row:4;grid-column:auto}
+ .cols details{padding:10px}
+ .help{padding:0 16px 20px}
+ .bad,.success{max-height:110px;overflow:auto}
+}
+@media(max-width:410px){
+ #guide span{display:none}
+ .geometry{grid-template-columns:1.2fr 1fr}.geometry label:last-child{grid-column:1/-1}
+ .row{flex-wrap:wrap;gap:5px}
+}
+@media(max-height:490px){.actions{position:static}}
+/* Native margins also keep spacing on Chromium versions without flex gap. */
+.bar,h1,.meta,.utils,.drop,.stack,.workspace>.panel,.check,.buttons,.buttons>.btn,.btn,#guide,.actions,.installation summary{gap:0}
+h1 .icon,.btn .icon,#guide .icon,.check input{margin-right:8px}
+h1{margin-right:clamp(14px,2.6vw,46px)}
+.utils>*+*,.meta>*+*,.loaded .choose,.installation summary>*+*{margin-left:16px}
+.installation summary b{margin-left:auto;padding-left:12px}
+.welcome{margin-bottom:24px}
+.workspace>.panel>*+*{margin-top:14px}
+.workspace>.panel>.actions,.workspace>.panel>.offset{margin-top:auto;padding-top:10px}
+.stack>label:not([hidden])~label,.stack>textarea{margin-top:10px}
+.stack>label[hidden]+label:not([hidden]){margin-top:0}
+.stack>label[data-for=block]+label[data-for=block]{margin-top:10px}
+.actions>div:not(:empty){margin-bottom:6px}
+.actions .buttons:not(:empty){margin:0}
+.buttons>*+*{margin-left:10px}
+@media(min-width:991px) and (max-height:710px){
+ .workspace>.panel>*+*{margin-top:11px}
+ .stack>label:not([hidden])~label,.stack>textarea{margin-top:8px}
+}
+@media(max-width:1130px){.utils>*+*{margin-left:9px}#guide .icon{margin:0}}
+@media(max-width:990px){.meta span{margin:4px 0 0}.meta b{margin-left:6px}#guide .icon{margin-right:6px}}
+@media(max-width:759px){
+ .meta b,#guide .icon,.file-row .buttons>*+*{margin:0}
+ .workspace>.panel>*+*{margin-top:10px}
+ .workspace>.panel>.actions{margin-top:10px}
+ .loaded .choose{margin-left:10px}
+ h1{margin-right:4px}
+ .utils>*+*{margin-left:5px}
+}
+.phone-summary,#preview-toggle{display:none}
+.script-commands code+code{margin-left:6px}
+.script-commands code{white-space:normal;overflow-wrap:anywhere}
+.file-row .buttons .btn{padding-inline:14px}
+a.btn.ghost{border:1px solid var(--control)}
+#pt-error:not(:empty)~.success{display:none}
+#pt-offset:empty{display:none}
+@media(max-width:759px){
+ .phone-summary{display:block;font:13px/1.6 var(--mono);white-space:pre-line;overflow-wrap:anywhere}
+ #preview-toggle{display:inline-flex}
+ #pt-settings:not(.expanded) #pt-preview,#pt-settings:not(.expanded) #map-summary,#pt-count{display:none}
+ .data .row.preview-title h2{font-size:14px}
+ .data .row.preview-title{margin:0}
+ .workspace>.panel>.offset{margin-top:6px}
+ .workspace>.panel>.actions{position:fixed;inset:auto 0 0;left:0;bottom:0;right:0;z-index:4;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-radius:0}
+ .workspace>.export{padding-bottom:14px}
+ .workspace{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .keyboard .workspace>.panel>.actions{position:static;margin-top:8px;padding-inline:0}
+ .workspace>.panel>.actions .success,.workspace>.panel>.actions .bad{max-height:74px;overflow:auto}
+ .loaded .choose{padding:6px 10px}
+ .specific .stack{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .specific .stack>label{margin:0!important;align-self:end}
+ .specific .stack label[data-for=mark],.specific .stack label[data-for=block]{grid-column:1/-1}
+ .specific .stack label[data-for=text]:not(.check){grid-column:1/-1}
+ .meta{display:block}
+ .meta span{display:block}
+ .geometry{grid-template-columns:1.14fr .83fr 1.12fr}
+ .geometry label:last-child{grid-column:auto}
+ .geometry select{font-size:15px}
+ .file-row .buttons .btn{padding-inline:6px}
+}
+@media(max-width:365px){
+ .geometry{grid-template-columns:1fr 1fr}.geometry label:last-child{grid-column:1/-1}
+ .cols{grid-template-columns:1fr 128px}
+ .cols .btn{font-size:12px;padding-inline:4px}
+ .meta span{font-size:12px}
+}
+@media(max-height:490px){.workspace>.panel>.actions{position:static}}
+@media(min-width:760px) and (max-width:990px){
+ .workspace{padding-bottom:105px}
+ .workspace>.panel>.actions{position:fixed;bottom:0;left:0;right:0;z-index:4;background:var(--panel);border-top:1px solid var(--edge);padding:10px 16px}
+ .actions .success,.actions .bad{max-height:70px;overflow:auto}
+ .keyboard .workspace>.panel>.actions{position:static}
+}
+@media(min-width:991px) and (max-height:610px){
+ :root{--gap:9px}
+ .bar{min-height:48px}
+ .loaded{padding-block:5px}
+ .workspace>.panel{padding:10px 14px;min-height:0}
+ .workspace>.panel>*+*{margin-top:7px}
+ .workspace>.panel>.actions{margin-top:auto;padding-top:8px}
+ .workspace>.panel>.offset{margin-top:auto;padding:5px 10px}
+ .stack>label:not([hidden])~label,.stack>textarea{margin-top:5px}
+ .geometry{padding-bottom:7px}
+ .specific{flex:0}
+ .stack input:not([type=checkbox]),.stack select{height:33px;margin-top:2px}
+ #gsi-overrides{min-height:68px}
+ #gsi-check{max-height:78px}
+ #pt-preview{max-height:clamp(106px,calc(100vh - 364px),232px)}
+}
+@media(max-height:490px) and (min-width:760px){.workspace>.panel>.actions{position:static}}
 </style>
 </head>
 <body>
-<main>
- <section class="hero"><div><div class="eyebrow">Локальная утилита · Без сервера</div><h1>Lixel → AutoCAD <small style="font-size:.32em;vertical-align:middle;color:#657083">v2.2</small></h1><p>Исправление DXF, преобразование высот в TEXT, блоки M1502 и круглые отметки, создание файлов опорных точек Lixel Studio из Leica GSI. Скачивание скриптов AutoCAD. Обработка файлов только на твоём устройстве.</p></div><span class="pill">v2.2 · Офлайн</span></section>
-
- <div class="tool-tabs" role="tablist" aria-label="Выбери инструмент">
-  <button class="tool-tab active" type="button" data-tool="dxf" role="tab" aria-selected="true">📐 DXF → AutoCAD</button>
-  <button class="tool-tab" type="button" data-tool="points" role="tab" aria-selected="false">📍 Точки → DXF</button>
-  <button class="tool-tab" type="button" data-tool="gsi" role="tab" aria-selected="false">🛰️ GSI → Lixel GCP</button>
-  <button class="tool-tab" type="button" id="scripts-tab" data-tool="scripts" role="tab" aria-selected="false" aria-controls="scripts-mode">AutoCAD Scripts</button>
+<header><div class="bar wrap">
+ <h1><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Survey Tools</h1>
+ <nav role="tablist" aria-label="Инструменты">
+  <button role="tab" data-tool="dxf" id="dxf-tab" aria-controls="dxf-mode" aria-selected="true" tabindex="0">DXF → AutoCAD</button>
+  <button role="tab" data-tool="points" id="points-tab" aria-controls="points-mode" aria-selected="false" tabindex="-1">Точки → DXF</button>
+  <button role="tab" data-tool="gsi" id="gsi-tab" aria-controls="gsi-mode" aria-selected="false" tabindex="-1">GSI → Lixel GCP</button>
+  <button role="tab" data-tool="scripts" id="scripts-tab" aria-controls="scripts-mode" aria-selected="false" tabindex="-1">AutoCAD Scripts</button>
+ </nav>
+ <div class="utils">
+  <span class="local">Локальная обработка</span><span class="version">v2.3</span>
+  <div class="switch" role="group" aria-label="Оформление">
+   <button data-scheme="light" title="Светлая тема" aria-label="Светлая тема"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+   <button data-scheme="dark" title="Тёмная тема" aria-label="Тёмная тема"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 0 1-10-10A9.2 9.2 0 1 0 21 13Z"/></svg></button>
+  </div>
+  <button id="guide" aria-label="Справка" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 .8-2 1-2 3m0 3h.01"/></svg><span>Справка</span></button>
  </div>
- <div id="dxf-mode" class="tool-panel">
- <section id="drop" class="drop" aria-label="Загрузить файлы DXF"><div class="ico">📐</div><h2>Перетащи DXF-файлы сюда</h2><p>Или выбери их на компьютере. Можно загрузить несколько файлов одновременно.</p><label class="btn" for="pick">Выбрать DXF-файлы</label><input id="pick" type="file" accept=".dxf,application/dxf,text/plain" multiple></section>
- <div class="section-title"><h2>Результаты</h2><span class="hint" id="count">Файлы не выбраны</span></div>
- <div id="files" class="files"><div class="empty">После загрузки здесь появятся сведения о чертеже и ссылки на исправленные версии.</div></div>
- <div class="card-grid"><section class="info"><h3>Исправленный DXF</h3><p>Сохраняет все исходные объекты и их DXF-версию. Корректирует границы чертежа <code>EXTMIN / EXTMAX</code>. Самый осторожный вариант, но не лечит любые ошибки файла.</p></section><section class="info"><h3>DXF AutoCAD 2000</h3><p><b>AutoCAD 2000</b> сохраняет линии, полилинии и MTEXT. Режим R12 пока отключён, чтобы не создавать некорректные файлы. AutoCAD 2000 работает с полноценной структурой DXF и сохраняет многострочный текст.</p></section></div>
- <details><summary>Как открыть после конвертации</summary><ol><li>Скачай «AutoCAD 2000» и открой его в AutoCAD через команду <code>OPEN</code>.</li><li>Если чертёж не виден, введи <code>ZOOM</code> и затем <code>E</code>.</li><li>Проверь чертёж и командой <code>SAVEAS</code> сохрани в DWG.</li><li>AutoCAD R12 в этой версии отключён. Если новый DXF не открылся, попробуй «Исправленный исходный DXF».</li></ol></details>
- <p class="foot">Все файлы обрабатываются только внутри браузера: содержимое чертежей никуда не отправляется. Утилита не заменяет AutoCAD и не может гарантировать исправление любого DXF. Перед работой с ответственным чертежом проверь число объектов и координаты в CAD.</p>
- </div>
- <div id="points-mode" class="tool-panel" hidden>
-  <section class="drop" id="pt-drop" aria-label="Загрузить файл точек"><div class="ico">📍</div><h2>Высоты Lixel Studio → DXF</h2><p>Загрузи TXT, CSV, TSV, XYZ, PTS, ASC или DAT. Выбери текст высоты (TEXT), блоки M1502 или круглые отметки с надписью כור.</p><label for="pt-pick" class="btn">Выбрать файл с высотами</label><input type="file" id="pt-pick" accept=".txt,.csv,.tsv,.xyz,.pts,.asc,.dat,text/plain,text/csv"></section>
-  <div id="pt-file-info" class="file" hidden style="margin-top:16px"><div class="file-name" id="pt-filename"></div><p class="hint" id="pt-summary"></p><div class="msg" id="pt-offset"></div></div>
-  <section class="file pt-settings" id="pt-settings" hidden style="margin-top:15px">
-    <h2 class="settings-title">Колонки исходного файла</h2>
-    <p class="hint" style="margin-bottom:12px">Если порядок координат отличается, выбери нужные столбцы вручную. Никаких координат не округляю при создании точек.</p>
-    <div class="fields pt-fields">
-     <label>Номер / имя точки<select id="pt-map-name"></select></label>
+</div></header>
+<main class="wrap">
+<section class="tool" role="tabpanel" id="dxf-mode" aria-labelledby="dxf-tab">
+<section class="drop" id="drop" aria-label="Выбрать DXF">
+ <div class="welcome"><h2>Подготовка DXF для AutoCAD</h2><p>Перетащи сюда один или несколько чертежей. Для каждого файла можно выбрать вариант сохранения.</p></div>
+ <svg class="plan" aria-hidden="true" viewBox="0 0 410 200" fill="none" stroke="currentColor">
+ <g opacity=".45"><path d="M-20 180 151 135 220 14 376 -10M67 210 88 94 148 12 312 156 423 112M134 215 253 96 379 215M217 210 390 17M260 -10 413 126"/>
+ <path d="M8 147Q120 128 170 54T354 -6 M23 153Q125 132 178 59T360 2 M36 159Q130 138 186 64T373 8 M50 166Q135 143 194 69T384 15" stroke-dasharray="3 4"/></g>
+ <path d="M88 146 185 47 321 82 264 166Z" stroke-width="1.75" fill="currentColor" fill-opacity=".07"/>
+ <path d="M88 146 321 82 185 47 264 166" stroke-dasharray="5 4"/><g transform="translate(88 146)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A1</text></g><g transform="translate(185 47)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A2</text></g><g transform="translate(321 82)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A3</text></g><g transform="translate(264 166)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A4</text></g></svg>
+ <div class="meta" id="file-info" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6m-6 4h6"/></svg><b id="count"></b><span>Перетащи сюда ещё файлы DXF</span></div>
+ <button class="btn choose" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span class="initial">Выбрать DXF</span><span class="change">Добавить DXF</span></button>
+ <input id="pick" type="file" accept=".dxf,application/dxf,text/plain" multiple>
+</section>
+<div class="tips"><div><h3>Исправленный исходный</h3><p>Сохраняет версию DXF и все объекты. Обновляет границы чертежа.</p></div><div><h3>AutoCAD 2000</h3><p>Пересобирает структуру DXF для совместимости с AutoCAD. Сохраняет линии, полилинии и MTEXT.</p></div></div>
+<section id="results" class="panel" hidden>
+ <div class="row"><h2>Чертежи</h2><button class="link open-help">Как открыть в AutoCAD</button></div>
+ <div id="files"></div>
+</section>
+</section>
+<section class="tool" role="tabpanel" id="points-mode" aria-labelledby="points-tab" hidden>
+<section class="drop" id="pt-drop" aria-label="Выбрать файл точек">
+ <div class="welcome"><h2>Точки и высоты в DXF</h2><p>Перетащи файл с координатами X, Y, Z. Подойдут TXT, CSV, TSV, XYZ, PTS, ASC и DAT.</p></div>
+ <svg class="plan" aria-hidden="true" viewBox="0 0 410 200" fill="none" stroke="currentColor">
+ <g opacity=".45"><path d="M-20 180 151 135 220 14 376 -10M67 210 88 94 148 12 312 156 423 112M134 215 253 96 379 215M217 210 390 17M260 -10 413 126"/>
+ <path d="M8 147Q120 128 170 54T354 -6 M23 153Q125 132 178 59T360 2 M36 159Q130 138 186 64T373 8 M50 166Q135 143 194 69T384 15" stroke-dasharray="3 4"/></g>
+ <path d="M88 146 185 47 321 82 264 166Z" stroke-width="1.75" fill="currentColor" fill-opacity=".07"/>
+ <path d="M88 146 321 82 185 47 264 166" stroke-dasharray="5 4"/><g transform="translate(88 146)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A1</text></g><g transform="translate(185 47)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A2</text></g><g transform="translate(321 82)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A3</text></g><g transform="translate(264 166)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A4</text></g></svg>
+ <div class="meta" id="pt-file-info" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6m-6 4h6"/></svg><b id="pt-filename"></b><span id="pt-summary"></span></div>
+ <button class="btn choose" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span class="initial">Выбрать файл точек</span><span class="change">Заменить файл</span></button>
+ <input type="file" id="pt-pick" accept=".txt,.csv,.tsv,.xyz,.pts,.asc,.dat,text/plain,text/csv">
+</section>
+<div class="tips"><div><h3>TEXT</h3><p>Высоты с крестиками или без них.</p></div><div><h3>M1502</h3><p>Блоки с именами точек и отметками.</p></div><div><h3>Люки</h3><p>Круг с заливкой, высота в скобках и подпись <bdi>כור</bdi>.</p></div></div>
+<div id="pt-settings" class="workspace" hidden>
+ <section class="panel data">
+  <div class="row"><h2>Координаты</h2><button class="link" id="map-toggle" aria-expanded="false" aria-controls="maps">Настроить колонки</button></div>
+  <div id="map-summary"></div>
+  <div id="maps" class="fields" hidden>     <label>Номер / имя точки<select id="pt-map-name"></select></label>
      <label>X (Easting)<select id="pt-map-x"></select></label>
      <label>Y (Northing)<select id="pt-map-y"></select></label>
-     <label>Z (высота)<select id="pt-map-z"></select></label>
-    </div>
-    <h2 class="settings-title" style="margin-top:21px">Настройки чертежа DXF</h2>
-    <div class="fields pt-fields">
-     <label>Формат точек<select id="pt-mode"><option value="2d">2D-план — объекты на высоте Z плана</option><option value="3d">3D — объекты на исходной высоте каждой точки</option></select></label>
-     <label>Высота Z в 2D-плане (метры)<input type="number" id="pt-plan-z" value="0" step="any" inputmode="decimal"></label>
-     <label>Подпись отметки<select id="pt-precision"><option value="2">2 знака (38.92) — рекомендуется</option><option value="3">3 знака (38.915)</option></select></label>
-     <label>Высота текста TEXT / M1502 (обычно м)<input type="number" id="pt-text-size" value="0.45" step="0.05" min="0.05" max="25" inputmode="decimal"></label>
-     <label>Имена точек<select id="pt-naming"><option value="original">Сохранить исходные</option><option value="sequential">Пронумеровать 1, 2, 3…</option></select></label>
-     <label>Номера точек<select id="pt-numbers"><option value="hidden">Сохранить в скрытом атрибуте NAME (рекомендуется)</option><option value="show">Показывать в блоке</option><option value="none">Оставить NAME пустым</option></select></label>
-    </div>
-    <label class="checkline"><input type="checkbox" id="pt-offset-apply"> Прибавить #offset к X/Y/Z (только для локальных координат)</label>
-    <p class="hint">Обычно в экспорте Lixel координаты уже абсолютные. <strong>Не включай offset без проверки.</strong> Для совмещения с существующим чертежом на уровне Z = −21.659 можно ввести это значение выше в режиме 2D.</p>
-    <div class="msg" id="pt-error" role="alert" style="color:#b42318;margin-top:13px"></div>
-    <div class="msg" id="pt-ready" style="color:#17693b;margin-top:10px"></div>
-    <div class="section-title"><h2>Предпросмотр точек</h2><span class="hint" id="pt-count"></span></div>
-    <pre class="pt-preview" id="pt-preview" aria-label="Предпросмотр координат точек"></pre>
-    <h2 class="settings-title" style="margin-top:20px">Выбери тип экспорта DXF</h2>
-    <label class="checkline"><input type="checkbox" id="pt-cross" checked> Показывать крестик точки (только для TEXT)</label>
-    <div class="fields" style="margin-top:10px"><label>Размер крестика (полная ширина, м)<input type="number" id="pt-cross-size" value="0.20" min="0.01" max="25" step="0.05"></label></div>
-    <p class="hint" style="margin-top:8px">Центр крестика — исходные X/Y. Подпись справа, без номера точки. При выключении крестика текст остаётся на исходных X/Y.</p>
-    <svg viewBox="0 0 300 65" width="300" style="max-width:100%;margin-top:10px;background:#141d2b;border-radius:8px" aria-label="Пример отметки"><g id="pt-cross-demo" stroke="#fff" stroke-width="1.5"><path d="M 25 32 H 45 M 35 22 V 42"/></g><text id="pt-cross-demo-text" x="53" y="37" fill="#fff" font-size="17" font-family="monospace">30.11</text></svg><div class="actions"><button class="btn" id="pt-download-text" type="button" disabled>Скачать DXF — только текст высоты (TEXT)</button><button class="btn ghost" id="pt-download" type="button" disabled>Скачать DXF — блоки M1502</button></div><p class="hint" style="margin-top:8px">TEXT — высоты с необязательным крестиком, без номеров и блоков. M1502 — блоки с атрибутами.</p>
-    <h2 class="settings-title" style="margin-top:24px">Круглая отметка כור</h2>
-    <div class="fields pt-fields">
-      <label>Высота текста отметки (м)<input type="number" id="pt-mark-size" value="0.4" step="0.05" min="0.05" max="25" inputmode="decimal"></label>
-      <label>Режим иврита<select id="pt-mark-encoding"><option value="office">Офисный AutoCAD (hebtxt.shx)</option><option value="unicode">Unicode / Arial</option></select></label>
-      <label>Имя файла шрифта<input type="text" id="pt-mark-font" value="hebtxt.shx" maxlength="100" spellcheck="false"></label>
-    </div>
-    <p class="hint" style="margin-top:8px">Центр бирюзового круга — точные X/Y точки. Высота в круглых скобках, надпись כור постоянная. Положение по Z и точность подписи берутся из общих настроек. Офисный режим использует стиль hebtext, шрифт hebtxt.shx и обратный порядок букв для правильного отображения в твоём DWG. Unicode использует отдельный стиль LIXEL_KOR_UNICODE, чтобы его не подменял одноимённый стиль в другом чертеже.</p>
-    <svg viewBox="0 0 260 110" width="260" style="max-width:100%;margin-top:10px;background:#141d2b;border-radius:8px" aria-label="Пример круглой отметки: высота, полузакрашенный круг и надпись כור">
-      <g fill="#00ffff" stroke="#00ffff" stroke-width="1.15">
+     <label>Z (высота)<select id="pt-map-z"></select></label></div>
+  <div class="phone-summary" id="phone-point"></div>
+  <div class="row preview-title"><h2>Предпросмотр</h2><span id="pt-count"></span><button class="link" id="preview-toggle" aria-controls="pt-preview" aria-expanded="false">Показать таблицу</button></div>
+  <div class="scroll" id="pt-preview" tabindex="0" role="region" aria-label="Первые 10 точек"></div>
+  <div class="offset" id="offset-panel"><label class="check"><input id="pt-offset-apply" type="checkbox">Прибавить #offset к X/Y/Z</label><span id="pt-offset"></span></div>
+ </section>
+ <section class="panel export">
+  <div class="row"><h2>Экспорт DXF</h2><span id="pt-state" role="status"></span></div>
+  <div class="seg" role="group" aria-label="Тип экспорта">
+   <button data-format="text" aria-pressed="true">TEXT</button><button data-format="block" aria-pressed="false">M1502</button><button data-format="mark" aria-pressed="false">Люки</button>
+  </div>
+  <div class="fields geometry">
+   <div><span class="caption">Геометрия</span><div class="seg" role="group" aria-label="Геометрия"><button data-geo="2d" aria-pressed="true">2D</button><button data-geo="3d" aria-pressed="false">3D</button></div>
+    <input type="hidden" id="pt-mode" value="2d"></div>
+   <label >Z плана, м<input type="number" id="pt-plan-z" value="0" step="any" inputmode="decimal"></label><label >Точность<select id="pt-precision"><option value="2">2 знака</option><option value="3">3 знака</option></select></label>
+  </div>
+  <div class="specific">
+   <div class="stack">
+    <label data-for="text block">Высота текста, м<input type="number" id="pt-text-size" value="0.45" step="0.05" min="0.05" max="25" inputmode="decimal"></label>
+    <label class="check" data-for="text"><input type="checkbox" id="pt-cross" checked>Крестик точки</label>
+    <label data-for="text">Ширина крестика, м<input type="number" id="pt-cross-size" value="0.20" min="0.01" max="25" step="0.05"></label><label data-for="block">Имена точек<select id="pt-naming"><option value="original">Сохранить исходные</option><option value="sequential">Пронумеровать 1, 2, 3…</option></select></label><label data-for="block">Номер в блоке<select id="pt-numbers"><option value="hidden">Скрытый NAME</option><option value="show">Показывать в блоке</option><option value="none">Оставить NAME пустым</option></select></label><label data-for="mark">Высота текста, м<input type="number" id="pt-mark-size" value="0.4" step="0.05" min="0.05" max="25" inputmode="decimal"></label><label data-for="mark">Режим иврита<select id="pt-mark-encoding"><option value="office">Офисный AutoCAD</option><option value="unicode">Unicode / Arial</option></select></label><label data-for="mark">Файл шрифта<input type="text" id="pt-mark-font" value="hebtxt.shx" maxlength="100" spellcheck="false"></label>
+   </div>
+   <div class="sample">
+    <div class="drawing">
+     <svg data-for="text" viewBox="0 0 240 100" aria-label="Пример TEXT"><path id="pt-cross-demo" d="M24 50h28M38 36v28" stroke="white" stroke-width="2"/><text id="pt-cross-demo-text" x="64" y="58" font-size="24" fill="white" font-family="monospace"></text></svg>
+     <div data-for="block" id="block-demo"><span id="block-height"></span><small id="block-name"></small></div>
+     <svg data-for="mark" viewBox="0 0 260 110" aria-label="Пример люка">      <g fill="#00ffff" stroke="#00ffff" stroke-width="1.15">
         <circle cx="99" cy="78" r="17.55" fill="none"/>
         <path d="M111.41 65.59 A17.55 17.55 0 0 0 86.59 90.41 Z" stroke="none"/>
       </g>
       <text id="pt-mark-demo-height" x="120" y="50" text-anchor="middle" fill="#00ffff" font-size="26" font-family="monospace">(24.47)</text>
       <text x="147.36" y="78" text-anchor="middle" dominant-baseline="middle" direction="rtl" fill="#00ffff" font-size="26" font-family="Arial,sans-serif">כור</text>
     </svg>
-    <div class="actions"><button class="btn" id="pt-download-mark" type="button" disabled>Скачать DXF — круглая отметка כור</button></div>
-    <p class="hint">Два редактируемых объекта TEXT, круг CIRCLE и сплошная заливка HATCH на отдельном слое POINT_MARK_KOR (цвет Cyan). По умолчанию текст 0.4 м, стиль надписи hebtext (hebtxt.shx).</p>
-  </section>
-  <div class="card-grid">
-   <section class="info"><h3>Три формата экспорта</h3><p>В режиме TEXT создаются только подписи высот. В режиме M1502 точки записываются как <code>INSERT M1502</code> на слое <code>M1502</code>. У каждого блока атрибуты <code>HEIGHT</code> (видимая отметка), <code>MARK</code> и <code>NAME</code> (по умолчанию скрыты). Круглая отметка создаёт CIRCLE, HATCH и два TEXT на слое <code>POINT_MARK_KOR</code>.</p></section>
-   <section class="info"><h3>Точность сохраняется</h3><p>Координаты X/Y и высоты Z в 3D сохраняются без округления. В 2D исходная Z дополнительно хранится в расширенных данных блока M1502 или круга круглой отметки (<code>LIXEL_SOURCE</code>). Выбор 2/3 знаков меняет только видимую подпись.</p></section>
-  </div>
-  <details><summary>Как перенести точки в существующий DWG</summary><ol><li>Выбери 2D, если работаешь в плане, или 3D для точек с исходной высотой.</li><li>Скачай DXF и открой в AutoCAD. Выбери одну отметку: для TEXT в свойствах будет Text, для M1502 — <code>Block Reference</code>, имя <code>M1502</code>. Командой <code>EATTEDIT</code> можно изменить атрибут <code>HEIGHT</code>.</li><li>Чтобы перенести в свой чертёж: <code>COPYBASE</code> с базой <code>0,0,0</code> → выделить все → в основном DWG <code>PASTECLIP</code> в <code>0,0,0</code>. Проверь WCS и одинаковые единицы (метры).</li><li>Для отображения номеров выбери режим «Показывать в блоке» до экспорта.</li></ol></details>
-  <p class="foot">Без загрузки файлов на сервер. Блок M1502 создаётся с правильными именем и атрибутами HEIGHT / MARK / NAME, но его упрощённый графический символ может отличаться от официальной библиотеки GEOMAVAT. Для точного соответствия офисному шаблону нужен исходный блок M1502. Перед сдачей карты проверь несколько точек в AutoCAD.</p>
- </div>
-
- <div id="gsi-mode" class="tool-panel" hidden>
-  <section class="drop" id="gsi-drop" aria-label="Загрузить Leica GSI"><div class="ico">🛰️</div><h2>Leica GSI → опорные точки Lixel Studio</h2><p>Загрузи текстовый GSI. Программа извлечёт имена и координаты точек, уберёт дубли и создаст CSV/TXT без заголовка для Map Fusion → Coordinate Transformation.</p><label for="gsi-pick" class="btn">Выбрать GSI-файл</label><input type="file" id="gsi-pick" accept=".gsi,.GSI,text/plain"></section>
-  <div id="gsi-file-info" class="file" hidden style="margin-top:16px"><div class="file-name" id="gsi-filename"></div><p class="hint" id="gsi-summary"></p><div class="msg" id="gsi-duplicates"></div></div>
-  <section class="file pt-settings" id="gsi-settings" hidden style="margin-top:15px">
-    <h2 class="settings-title">Настройки GSI</h2>
-    <div class="fields gsi-fields">
-      <label>Масштаб координат<select id="gsi-scale"><option value="0.001">÷1000 → метры (обычный Leica GSI)</option><option value="1">Без масштабирования</option><option value="0.0001">÷10000</option><option value="0.00001">÷100000</option></select></label>
-      <label>Точность экспорта<select id="gsi-precision"><option value="3">3 знака — рекомендуется</option><option value="4">4 знака</option><option value="5">5 знаков</option></select></label>
     </div>
-    <h2 class="settings-title" style="margin-top:21px">Добавить / заменить контрольные точки</h2>
-    <p class="hint" style="margin-bottom:8px">Необязательно. Вставь известные координаты RTK/тахеометра: <code>A1 180680.145 647434.147 35.766</code>. Если имя уже есть в GSI, внешняя координата заменит его. До замены ниже показывается расхождение.</p>
-    <textarea id="gsi-overrides" class="gsi-textarea" spellcheck="false" placeholder="A1 180680.145 647434.147 35.766&#10;A2 180706.918 647480.437 31.407"></textarea>
-    <div class="msg gsi-check" id="gsi-check"></div>
-    <div class="msg" id="gsi-error" role="alert" style="color:#b42318;margin-top:13px"></div>
-    <div class="msg" id="gsi-ready" style="color:#17693b;margin-top:10px"></div>
-    <div class="section-title"><h2>Предпросмотр итогового файла</h2><span class="hint" id="gsi-count"></span></div>
-    <pre class="pt-preview" id="gsi-preview" aria-label="Предпросмотр опорных точек"></pre>
-    <div class="actions"><button class="btn" id="gsi-download-csv" type="button" disabled>Скачать CSV для Lixel Studio</button><button class="btn ghost" id="gsi-download-txt" type="button" disabled>Скачать TXT</button></div>
-  </section>
-  <div class="card-grid">
-   <section class="info"><h3>Что читается из GSI</h3><p><code>11</code> — имя точки. Координаты измеренных точек: <code>81 / 82 / 83</code>. Координаты установки станции: <code>84 / 85 / 86</code>. Если имя встречается несколько раз и есть запись станции, она имеет приоритет.</p></section>
-   <section class="info"><h3>Формат Lixel Studio</h3><p>Файл создаётся без заголовка в порядке <code>Point,Easting,Northing,Elevation</code>, например <code>A1,180680.145,647434.147,35.766</code>.</p></section>
+    <span id="sample-hint"></span>
+   </div>
   </div>
-  <details><summary>Как использовать в Lixel Studio</summary><ol><li>Загрузи GSI и проверь первые координаты в предпросмотре.</li><li>Если есть более точные внешние координаты контрольных точек, вставь их в поле выше.</li><li>Скачай CSV.</li><li>В Lixel Studio открой <code>Project Processing → Map Fusion → Coordinate Transformation</code> и загрузи файл опорных точек.</li><li>Перед трансформацией проверь совпадение имён точек и остаточные ошибки.</li></ol></details>
-  <p class="foot">Все вычисления выполняются локально в браузере. По умолчанию используется масштаб ÷1000, проверенный на твоём Leica GSI. Если другой прибор экспортирует другой масштаб, его можно переключить вручную.</p>
- </div>
+  <div class="actions">
+   <div id="pt-error" class="bad" role="alert"></div><div id="pt-ready" class="success" role="status"></div>
+   <button class="btn" id="pt-download-text" data-for="text" disabled>Скачать TEXT</button>
+   <button class="btn" id="pt-download" data-for="block" disabled>Скачать M1502</button>
+   <button class="btn" id="pt-download-mark" data-for="mark" disabled>Скачать люки</button>
+  </div>
+ </section>
+</div>
+</section>
+<section class="tool" role="tabpanel" id="gsi-mode" aria-labelledby="gsi-tab" hidden>
+<section class="drop" id="gsi-drop" aria-label="Выбрать GSI">
+ <div class="welcome"><h2>Опорные точки для Lixel Studio</h2><p>Перетащи файл Leica GSI, чтобы получить координаты для Map Fusion.</p></div>
+ <svg class="plan" aria-hidden="true" viewBox="0 0 410 200" fill="none" stroke="currentColor">
+ <g opacity=".45"><path d="M-20 180 151 135 220 14 376 -10M67 210 88 94 148 12 312 156 423 112M134 215 253 96 379 215M217 210 390 17M260 -10 413 126"/>
+ <path d="M8 147Q120 128 170 54T354 -6 M23 153Q125 132 178 59T360 2 M36 159Q130 138 186 64T373 8 M50 166Q135 143 194 69T384 15" stroke-dasharray="3 4"/></g>
+ <path d="M88 146 185 47 321 82 264 166Z" stroke-width="1.75" fill="currentColor" fill-opacity=".07"/>
+ <path d="M88 146 321 82 185 47 264 166" stroke-dasharray="5 4"/><g transform="translate(88 146)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A1</text></g><g transform="translate(185 47)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A2</text></g><g transform="translate(321 82)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A3</text></g><g transform="translate(264 166)"><circle r="6" fill="var(--panel)" stroke-width="2"/><path d="M-11 0h22M0 -11v22"/><text x="9" y="-10" stroke="none" fill="currentColor" font-size="13" font-family="monospace">A4</text></g></svg>
+ <div class="meta" id="gsi-file-info" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6m-6 4h6"/></svg><b id="gsi-filename"></b><span id="gsi-summary"></span></div>
+ <button class="btn choose" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span class="initial">Выбрать GSI</span><span class="change">Заменить файл</span></button>
+ <input type="file" id="gsi-pick" accept=".gsi,.GSI,text/plain">
+</section>
+<div class="tips"><div><h3>Координаты</h3><p>Измеренные точки и станции объединяются по имени. Приоритет у координат станции.</p></div><div><h3>Внешние точки</h3><p>Можно добавить координаты RTK и проверить расхождения до замены.</p></div><div><h3>CSV и TXT</h3><p>Имя точки, Easting, Northing, Elevation. Без строки заголовка.</p></div></div>
+<div id="gsi-settings" class="workspace" hidden>
+ <section class="panel data">
+  <h2>Настройки импорта</h2>
+  <div class="fields"><label >Масштаб координат<select id="gsi-scale"><option value="0.001">÷1000 → метры</option><option value="1">Без масштабирования</option><option value="0.0001">÷10000</option><option value="0.00001">÷100000</option></select></label><label >Точность экспорта<select id="gsi-precision"><option value="3">3 знака</option><option value="4">4 знака</option><option value="5">5 знаков</option></select></label></div>
+  <div class="row"><h2>Внешние опорные точки</h2><button class="link" id="edit-gsi" aria-expanded="true" aria-controls="extras">Свернуть</button></div>
+  <div id="extras" class="stack">
+   <label for="gsi-overrides">Вставь имя и координаты X, Y, Z в метрах. При совпадении имён эти значения заменят координаты из GSI.</label>
+   <textarea id="gsi-overrides" class="gsi-textarea" spellcheck="false" placeholder="A1 180680.145 647434.147 35.766
+A2 180706.918 647480.437 31.407"></textarea>
+  </div>
+  <div id="delta" hidden><h3>Расхождения с GSI до замены, м</h3>
+   <div class="scroll" id="gsi-check" tabindex="0" role="region" aria-label="Внешние координаты минус GSI"></div>
+  </div>
+ </section>
+ <section class="panel export">
+  <div class="row"><h2>Результат</h2><span id="gsi-count"></span></div>
+  <div id="gsi-duplicates"></div>
+  <div id="gsi-preview" class="scroll" tabindex="0" role="region" aria-label="Первые 14 точек GSI"></div>
+  <p class="hint">Файл без заголовка. Разделитель — запятая.</p>
+  <div class="actions">
+   <div id="gsi-error" class="bad" role="alert"></div><div id="gsi-ready" class="success" role="status"></div>
+   <div class="buttons"><button class="btn" id="gsi-download-csv" disabled>Скачать CSV</button><button class="btn ghost" id="gsi-download-txt" disabled>Скачать TXT</button></div>
+  </div>
+ </section>
+</div>
+</section>
+<section class="tool" role="tabpanel" id="scripts-mode" aria-labelledby="scripts-tab" hidden>
 
- <section id="scripts-mode" class="tool-panel" hidden role="tabpanel" aria-labelledby="scripts-tab">
-  <div class="section-title scripts-title"><h2>AutoCAD Scripts</h2><span class="hint">8 файлов · 10 команд</span></div>
-  <div class="file scripts-install">
-    <h3>Как установить</h3>
-    <ol><li>Скачай нужный файл .lsp и сохрани его на компьютере.</li><li>В AutoCAD введи <code>APPLOAD</code>, выбери файл и нажми Load.</li><li>Введи указанную в карточке команду в командной строке.</li></ol>
+<details class="installation panel">
+ <summary><strong>Установка</strong><span>Скачай .LSP, загрузи его через APPLOAD и введи команду в AutoCAD.</span><b>Все шаги</b></summary>
+     <ol><li>Скачай нужный файл .lsp и сохрани его на компьютере.</li><li>В AutoCAD введи <code>APPLOAD</code>, выбери файл и нажми Load.</li><li>Введи указанную в строке команду в командной строке.</li></ol>
     <p class="hint">Сначала проверяй команды на копии DWG. Скрипты рассчитаны прежде всего на AutoCAD для Windows (ActiveX); совместимость с Mac и LT не гарантирована.</p>
-  </div>
-  <div class="script-list">
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>DOOR v5</h3><p class="script-desc">Создаёт дверной проём в линии стены по пунктирному образцу.</p><p class="script-commands"><code>DOOR</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/DOOR_v5.lsp" download="DOOR_v5.lsp" aria-label="Скачать DOOR_v5.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+</details>
+<div class="panel catalog">
+ <div class="cols heading"><span>Скрипт</span><span>Команды AutoCAD</span><span>Что делает</span><span>Справка</span><span>Файл</span></div>
+ <article class="cols">
+  <h3>DOOR v5</h3>
+  <p class="script-commands"><code>DOOR</code></p>
+  <p class="script-desc">Создаёт дверной проём в линии стены по пунктирному образцу.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-0">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/DOOR_v5.lsp" download="DOOR_v5.lsp" aria-label="Скачать DOOR_v5.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-0" hidden><summary>Инструкция</summary>
         <ol><li>Запусти DOOR и выбери LINE с нужным пунктирным типом линии.</li><li>Выбери линию стены (LINE), затем укажи начало и конец проёма.</li><li>При необходимости подтверди проекцию точек на стену. Повтори для других проёмов.</li><li>При выборе стены введи U для отмены последнего проёма в этой сессии или Enter для завершения.</li></ol>
         <p class="script-note">Последняя сохранённая версия; после обновления ещё не проверялась на рабочем DWG.</p>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>FLOORHEIGHT</h3><p class="script-desc">Оставляет только относительную высоту в двухстрочных отметках пола, например +0.05.</p><p class="script-commands"><code>FLOORHEIGHT</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/FLOORHEIGHT.lsp" download="FLOORHEIGHT.lsp" aria-label="Скачать FLOORHEIGHT.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>FLOORHEIGHT</h3>
+  <p class="script-commands"><code>FLOORHEIGHT</code></p>
+  <p class="script-desc">Оставляет только относительную высоту в двухстрочных отметках пола, например +0.05.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-1">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/FLOORHEIGHT.lsp" download="FLOORHEIGHT.lsp" aria-label="Скачать FLOORHEIGHT.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-1" hidden><summary>Инструкция</summary>
         <ol><li>Запусти FLOORHEIGHT.</li><li>Выдели нужные MTEXT на слое Points on grid. Первая строка должна содержать номер, вторая — числовую высоту.</li><li>Нажми Enter. Проверь число изменённых и пропущенных отметок.</li></ol>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>HEIGHTOFFSET v2</h3><p class="script-desc">Прибавляет заданную поправку к значениям высот TEXT/MTEXT; координаты Z не меняет.</p><p class="script-commands"><code>HEIGHTOFFSET</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/HEIGHTOFFSET_v2.lsp" download="HEIGHTOFFSET_v2.lsp" aria-label="Скачать HEIGHTOFFSET_v2.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>HEIGHTOFFSET v2</h3>
+  <p class="script-commands"><code>HEIGHTOFFSET</code></p>
+  <p class="script-desc">Прибавляет заданную поправку к значениям высот TEXT/MTEXT; координаты Z не меняет.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-2">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/HEIGHTOFFSET_v2.lsp" download="HEIGHTOFFSET_v2.lsp" aria-label="Скачать HEIGHTOFFSET_v2.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-2" hidden><summary>Инструкция</summary>
         <ol><li>Запусти HEIGHTOFFSET.</li><li>Введи нужную поправку в метрах (со знаком).</li><li>Выдели числовые TEXT/MTEXT и нажми Enter. Проверь результат.</li></ol>
         <p class="script-note">Всегда вводи поправку явно: встроенное значение 32.52 относится к старой работе.</p>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>HROT v1.0</h3><p class="script-desc">Поворачивает и выравнивает две высоты бордюра параллельно выбранному сегменту.</p><p class="script-commands"><code>HROT</code> · <code>HROTRESET</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/HROT.lsp" download="HROT.lsp" aria-label="Скачать HROT.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>HROT v1.0</h3>
+  <p class="script-commands"><code>HROT</code> <code>HROTRESET</code></p>
+  <p class="script-desc">Поворачивает и выравнивает две высоты бордюра параллельно выбранному сегменту.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-3">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/HROT.lsp" download="HROT.lsp" aria-label="Скачать HROT.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-3" hidden><summary>Инструкция</summary>
         <ol><li>Запусти HROT. Выбери два отдельных TEXT с выравниванием Middle Center.</li><li>Укажи прямой участок бордюра (LINE или прямой сегмент полилинии).</li><li>Щёлкни в сторону конца направления чтения или нажми Enter для автоматического направления.</li><li>Используй Flip, Swap, Distance, Position или Next/Exit. Для возврата отметок в исходное положение запусти HROTRESET и выдели их.</li></ol>
         <p class="script-note">Последняя сохранённая версия; после обновления ещё не проверялась на рабочем DWG.</p>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>M1502EXPORT v2</h3><p class="script-desc">Сохраняет имена и координаты X/Y выбранных блоков M1502 в отсортированный TXT.</p><p class="script-commands"><code>M1502EXPORT</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/M1502EXPORT_v2.lsp" download="M1502EXPORT_v2.lsp" aria-label="Скачать M1502EXPORT_v2.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>M1502EXPORT v2</h3>
+  <p class="script-commands"><code>M1502EXPORT</code></p>
+  <p class="script-desc">Сохраняет имена и координаты X/Y выбранных блоков M1502 в отсортированный TXT.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-4">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/M1502EXPORT_v2.lsp" download="M1502EXPORT_v2.lsp" aria-label="Скачать M1502EXPORT_v2.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-4" hidden><summary>Инструкция</summary>
         <ol><li>Запусти M1502EXPORT и выдели блоки M1502.</li><li>Выбери номер атрибута, содержащего имя точки, и задай число знаков после запятой (по умолчанию 3).</li><li>Укажи путь к TXT. Строки имеют формат Name X Y, исходный чертёж не меняется.</li></ol>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>M1502TEXT</h3><p class="script-desc">Создаёт отдельные MTEXT-подписи с именем и координатами X/Y блоков M1502.</p><p class="script-commands"><code>M1502TEXT</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/M1502TEXT.lsp" download="M1502TEXT.lsp" aria-label="Скачать M1502TEXT.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>M1502TEXT</h3>
+  <p class="script-commands"><code>M1502TEXT</code></p>
+  <p class="script-desc">Создаёт отдельные MTEXT-подписи с именем и координатами X/Y блоков M1502.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-5">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/M1502TEXT.lsp" download="M1502TEXT.lsp" aria-label="Скачать M1502TEXT.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-5" hidden><summary>Инструкция</summary>
         <ol><li>Запусти M1502TEXT и выдели блоки M1502.</li><li>Выбери атрибут имени точки и высоту текста.</li><li>Проверь новые подписи. Исходные блоки остаются в чертеже.</li></ol>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>MAPLETTERS v7</h3><p class="script-desc">Предпросмотр преобразования буквенных надписей в линии и диагностика текстов внутри блоков.</p><p class="script-commands"><code>MAPLETTERS7PREVIEW</code> · <code>MAPBLOCKCHECK7</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/MapLettersToLines_v7_preview.lsp" download="MapLettersToLines_v7_preview.lsp" aria-label="Скачать MapLettersToLines_v7_preview.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>MAPLETTERS v7</h3>
+  <p class="script-commands"><code>MAPLETTERS7PREVIEW</code> <code>MAPBLOCKCHECK7</code></p>
+  <p class="script-desc">Предпросмотр преобразования буквенных надписей в линии и диагностика текстов внутри блоков.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-6">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/MapLettersToLines_v7_preview.lsp" download="MapLettersToLines_v7_preview.lsp" aria-label="Скачать MapLettersToLines_v7_preview.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-6" hidden><summary>Инструкция</summary>
         <ol><li>Открой отдельную копию DWG в Model. Для MAPLETTERS7PREVIEW нужны LISPSYS=1 и доступные Express Tools BURST/TXTEXP.</li><li>Запусти MAPBLOCKCHECK7 для создания диагностического TXT без изменения чертежа.</li><li>Запусти MAPLETTERS7PREVIEW и подтверди Yes, если работаешь именно с копией.</li><li>Проверь геометрию, шрифты, дубли и созданный отчёт рядом с DWG перед сохранением.</li></ol>
         <p class="script-note">Это версия предпросмотра, а не финальный конвертер. Может создавать копии надписей/дубли. Не добавляй в автозагрузку.</p>
       </details>
-    </article>
-    <article class="file script-card">
-      <div class="script-head">
-        <div class="script-info"><h3>ROTATEMARK</h3><p class="script-desc">Поворачивает составную отметку вокруг её собственного центра.</p><p class="script-commands"><code>ROTATEMARK</code></p></div>
-        <a class="btn script-download" href="scripts/autocad/RotateMarks.lsp" download="RotateMarks.lsp" aria-label="Скачать RotateMarks.lsp">↓ Скачать .LSP</a>
-      </div>
-      <details class="script-instructions"><summary>Инструкция</summary>
+ </article>
+ <article class="cols">
+  <h3>ROTATEMARK</h3>
+  <p class="script-commands"><code>ROTATEMARK</code></p>
+  <p class="script-desc">Поворачивает составную отметку вокруг её собственного центра.</p>
+  <button class="link instruction" aria-expanded="false" aria-controls="steps-7">Инструкция</button>
+  <a class="btn ghost" href="scripts/autocad/RotateMarks.lsp" download="RotateMarks.lsp" aria-label="Скачать RotateMarks.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
+  <details id="steps-7" hidden><summary>Инструкция</summary>
         <ol><li>Запусти ROTATEMARK и выбери Relative (поворот на угол) или Align (выравнивание по заданному углу).</li><li>Введи угол в градусах. В режиме Align укажи разделительную линию отметки по запросу.</li><li>Выделяй по одной отметке целиком, затем укажи центр или прими найденный центр (Enter).</li><li>Повторяй для других отметок. Enter на пустом выборе завершает команду, U отменяет сессию.</li></ol>
       </details>
-    </article>
-  </div>
- </section>
+ </article>
+</div></section></main>
+<div id="shade" hidden>
+ <section role="dialog" aria-modal="true" aria-labelledby="help-title" class="panel help" tabindex="-1">
+ <div class="row"><h2 id="help-title">Справка</h2><button id="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<section data-guide="dxf" hidden><h3>DXF → AutoCAD</h3><div class="card-grid"><section class="info"><h3>Исправленный DXF</h3><p>Сохраняет все исходные объекты и их DXF-версию. Корректирует границы чертежа <code>EXTMIN / EXTMAX</code>. Самый осторожный вариант, но не лечит любые ошибки файла.</p></section><section class="info"><h3>DXF AutoCAD 2000</h3><p><b>AutoCAD 2000</b> сохраняет линии, полилинии и MTEXT. Режим R12 пока отключён, чтобы не создавать некорректные файлы. AutoCAD 2000 работает с полноценной структурой DXF и сохраняет многострочный текст.</p></section></div><details open><summary>Как открыть после конвертации</summary><ol><li>Скачай «AutoCAD 2000» и открой его в AutoCAD через команду <code>OPEN</code>.</li><li>Если чертёж не виден, введи <code>ZOOM</code> и затем <code>E</code>.</li><li>Проверь чертёж и командой <code>SAVEAS</code> сохрани в DWG.</li><li>AutoCAD R12 в этой версии отключён. Если новый DXF не открылся, попробуй «Исправленный исходный DXF».</li></ol></details><p class="foot">Все файлы обрабатываются только внутри браузера: содержимое чертежей никуда не отправляется. Утилита не заменяет AutoCAD и не может гарантировать исправление любого DXF. Перед работой с ответственным чертежом проверь число объектов и координаты в CAD.</p></section><section data-guide="points" hidden><h3>Точки → DXF</h3><div class="card-grid">
+   <section class="info"><h3>Три формата экспорта</h3><p>В режиме TEXT создаются только подписи высот. В режиме M1502 точки записываются как <code>INSERT M1502</code> на слое <code>M1502</code>. У каждого блока атрибуты <code>HEIGHT</code> (видимая отметка), <code>MARK</code> и <code>NAME</code> (по умолчанию скрыты). Круглая отметка создаёт CIRCLE, HATCH и два TEXT на слое <code>POINT_MARK_KOR</code>.</p></section>
+   <section class="info"><h3>Точность сохраняется</h3><p>Координаты X/Y и высоты Z в 3D сохраняются без округления. В 2D исходная Z дополнительно хранится в расширенных данных блока M1502 или круга круглой отметки (<code>LIXEL_SOURCE</code>). Выбор 2/3 знаков меняет только видимую подпись.</p></section>
+  </div>    <p class="hint">Обычно в экспорте Lixel координаты уже абсолютные. <strong>Не включай offset без проверки.</strong> Для совмещения с существующим чертежом на уровне Z = −21.659 можно ввести это значение в поле «Z плана» в режиме 2D.</p>    <p class="hint">Центр крестика — исходные X/Y. Подпись справа, без номера точки. При выключении крестика текст остаётся на исходных X/Y.</p>    <p class="hint">Центр бирюзового круга — точные X/Y точки. Высота в круглых скобках, надпись כור постоянная. Положение по Z и точность подписи берутся из общих настроек. Офисный режим использует стиль hebtext, шрифт hebtxt.shx и обратный порядок букв для правильного отображения в твоём DWG. Unicode использует отдельный стиль LIXEL_KOR_UNICODE, чтобы его не подменял одноимённый стиль в другом чертеже.</p>    <p class="hint">Два редактируемых объекта TEXT, круг CIRCLE и сплошная заливка HATCH на отдельном слое POINT_MARK_KOR (цвет Cyan). По умолчанию текст 0.4 м, стиль надписи hebtext (hebtxt.shx).</p><details open><summary>Как перенести точки в существующий DWG</summary><ol><li>Выбери 2D, если работаешь в плане, или 3D для точек с исходной высотой.</li><li>Скачай DXF и открой в AutoCAD. Выбери одну отметку: для TEXT в свойствах будет Text, для M1502 — <code>Block Reference</code>, имя <code>M1502</code>. Командой <code>EATTEDIT</code> можно изменить атрибут <code>HEIGHT</code>.</li><li>Чтобы перенести в свой чертёж: <code>COPYBASE</code> с базой <code>0,0,0</code> → выделить все → в основном DWG <code>PASTECLIP</code> в <code>0,0,0</code>. Проверь WCS и одинаковые единицы (метры).</li><li>Для отображения номеров выбери режим «Показывать в блоке» до экспорта.</li></ol></details><p class="foot">Без загрузки файлов на сервер. Блок M1502 создаётся с правильными именем и атрибутами HEIGHT / MARK / NAME, но его упрощённый графический символ может отличаться от официальной библиотеки GEOMAVAT. Для точного соответствия офисному шаблону нужен исходный блок M1502. Перед сдачей карты проверь несколько точек в AutoCAD.</p></section><section data-guide="gsi" hidden><h3>GSI → Lixel GCP</h3><div class="card-grid">
+   <section class="info"><h3>Что читается из GSI</h3><p><code>11</code> — имя точки. Координаты измеренных точек: <code>81 / 82 / 83</code>. Координаты установки станции: <code>84 / 85 / 86</code>. Если имя встречается несколько раз и есть запись станции, она имеет приоритет.</p></section>
+   <section class="info"><h3>Формат Lixel Studio</h3><p>Файл создаётся без заголовка в порядке <code>Point,Easting,Northing,Elevation</code>, например <code>A1,180680.145,647434.147,35.766</code>.</p></section>
+  </div><details open><summary>Как использовать в Lixel Studio</summary><ol><li>Загрузи GSI и проверь первые координаты в предпросмотре.</li><li>Если есть более точные внешние координаты контрольных точек, вставь их в поле выше.</li><li>Скачай CSV.</li><li>В Lixel Studio открой <code>Project Processing → Map Fusion → Coordinate Transformation</code> и загрузи файл опорных точек.</li><li>Перед трансформацией проверь совпадение имён точек и остаточные ошибки.</li></ol></details><p class="foot">Все вычисления выполняются локально в браузере. По умолчанию используется масштаб ÷1000, проверенный на твоём Leica GSI. Если другой прибор экспортирует другой масштаб, его можно переключить вручную.</p></section><section data-guide="scripts" hidden><h3>AutoCAD Scripts</h3><p>Скачай один из восьми файлов и загрузи его через APPLOAD. Для каждой команды доступна инструкция в строке скрипта.</p>    <p class="hint">Сначала проверяй команды на копии DWG. Скрипты рассчитаны прежде всего на AutoCAD для Windows (ActiveX); совместимость с Mac и LT не гарантирована.</p></section><p class="foot">Файлы обрабатываются на устройстве. В браузере сохраняется только выбранная тема.</p></section></div>
+<script>
+'use strict';
+function showFile(prefix){
+ document.getElementById(prefix+'file-info').hidden=false;
+ document.getElementById(prefix+'drop').classList.add('loaded');
+}
+function table(target, headers, rows){
+ const grid=document.createElement('table');
+ const head=grid.createTHead().insertRow(),body=grid.createTBody();
+ for(const title of headers){
+  const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);
+ }
+ for(const values of rows){
+  const tr=body.insertRow();
+  for(const v of values)tr.insertCell().textContent=v;
+ }
+ target.textContent='';target.append(grid);
+}
+(()=>{
+ const $=id=>document.getElementById(id);
+ const tabs=Array.from(document.querySelectorAll('[data-tool]'));
+ tabs.forEach((tab,i)=>{
+  tab.onclick=()=>{
+   for(const b of tabs){
+    b.tabIndex=b===tab?0:-1;
+    b.setAttribute('aria-selected',String(b===tab));
+    $(b.dataset.tool+'-mode').hidden=b!==tab;
+   }
+  };
+  tab.onkeydown=e=>{
+   const n={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+   if(n!==undefined){e.preventDefault();tabs[n].focus();tabs[n].click();}
+  };
+ });
+ setTheme();
+ systemTheme.addListener(setTheme);
+ document.querySelectorAll('[data-scheme]').forEach(b=>b.onclick=()=>{
+  preferredTheme=b.dataset.scheme;setTheme();
+  try{localStorage.setItem(themeKey,preferredTheme);}catch{}
+ });
+ document.querySelectorAll('.choose').forEach(b=>b.onclick=()=>b.parentElement.querySelector('input').click());
+ document.querySelectorAll('.instruction').forEach(b=>b.onclick=()=>{
+  const details=$(b.getAttribute('aria-controls'));
+  const opening=details.hidden;
+  details.hidden=!opening;details.open=opening;
+  b.setAttribute('aria-expanded',String(opening));
+ });
+ const shade=$('shade'),dialog=shade.querySelector('.help');
+ let trigger;
+ function close(){
+  shade.hidden=true;document.body.classList.remove('modal');trigger.focus();
+ }
+ document.querySelectorAll('#guide,.open-help').forEach(b=>b.onclick=()=>{
+  trigger=b;
+  const tool=tabs.find(t=>t.getAttribute('aria-selected')==='true').dataset.tool;
+  shade.querySelectorAll('[data-guide]').forEach(el=>el.hidden=el.dataset.guide!==tool);
+  shade.hidden=false;document.body.classList.add('modal');dialog.scrollTop=0;$('close').focus();
+ });
+ $('close').onclick=close;
+ shade.onclick=e=>{if(e.target===shade)close();};
+ shade.onkeydown=e=>{
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){
+   const items=[...dialog.querySelectorAll('button,summary')].filter(b=>b.getClientRects().length);
+   const last=items[items.length-1];
+   if(e.shiftKey?e.target===items[0]:e.target===last){e.preventDefault();(e.shiftKey?last:items[0]).focus();}
+  }
+ };
+})();
+document.addEventListener('focusin',e=>{
+ document.body.classList.toggle('keyboard',e.target.matches('input[type=number],input[type=text],textarea'));
+});
+document.addEventListener('focusout',()=>document.body.classList.remove('keyboard'));
 
-</main>
+</script>
 <script>
 'use strict';
 const DXF = (()=>{
@@ -592,33 +1034,59 @@ const DXF = (()=>{
   }
   return serialize(output);
  }
-  return {analyze,repaired,compatible,decodeFile,heightDxf,textHeightDxf,surveyMarkDxf};
+  return {allowed2000,analyze,repaired,compatible,decodeFile,heightDxf,textHeightDxf,surveyMarkDxf};
 })();
 function download(name,txt){const blob=new Blob([txt],{type:'application/dxf;charset=us-ascii'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000)}
 function suffix(n,s){return n.replace(/\.dxf$/i,'')+s+'.dxf'}
 const elPick=document.querySelector('#pick'),elDrop=document.querySelector('#drop'),elFiles=document.querySelector('#files'),elCount=document.querySelector('#count');let processed=0;
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-async function addFiles(files){for(const f of files){if(!f.name.toLowerCase().endsWith('.dxf'))continue;if(processed===0)elFiles.innerHTML='';processed++;elCount.textContent=processed+' файл(ов)';const card=document.createElement('article');card.className='file';card.innerHTML='<div class="file-header"><div><div class="file-name">'+escapeHtml(f.name)+'</div><div class="file-size">'+(f.size/1024).toFixed(1)+' КБ</div></div><span class="tag">Обработка…</span></div>';elFiles.prepend(card);
-  try{const text=await DXF.decodeFile(f),d=DXF.analyze(text);const st=Object.entries(d.types).map(([k,v])=>k+': '+v).join(' · ');const [lo,hi]=[d.b.lo,d.b.hi];card.innerHTML='<div class="file-header"><div><div class="file-name">'+escapeHtml(f.name)+'</div><div class="file-size">'+(f.size/1024).toFixed(1)+' КБ · DXF '+escapeHtml(d.ver)+'</div></div><span class="tag">'+d.items.length+' объектов</span></div><div class="stats"><span class="tag">'+escapeHtml(st)+'</span><span class="tag">Слоёв: '+d.allLayers.length+'</span></div><div class="msg">Границы X: '+lo[0].toFixed(3)+'…'+hi[0].toFixed(3)+'; Y: '+lo[1].toFixed(3)+'…'+hi[1].toFixed(3)+'; Z: '+lo[2].toFixed(3)+'…'+hi[2].toFixed(3)+'</div><div class="actions"><button class="btn ghost" data-mode="repair">Скачать · Исправленный исходный</button><button class="btn" data-mode="R2000">Скачать · AutoCAD 2000</button><button class="btn ghost" data-mode="R12">AutoCAD R12 (недоступно)</button></div><div class="msg warning" data-warning></div>';
-   const warning=card.querySelector('[data-warning]');const unsupported2=[...new Set(d.items.filter(e=>!new Set(['LINE','TEXT','POINT','CIRCLE','ARC','LWPOLYLINE','POLYLINE','VERTEX','SEQEND','MTEXT','SOLID','TRACE','3DFACE']).has(e.type)).map(e=>e.type))];
-   const mtexts=d.types.MTEXT||0;
-   const oldR12Button=card.querySelector('[data-mode="R12"]');oldR12Button.disabled=true;oldR12Button.title='R12 отключён до проверки экспорта: используй AutoCAD 2000';
-   if(mtexts){const b=card.querySelector('[data-mode="R12"]');b.disabled=true;b.title='AutoCAD R12 не поддерживает MTEXT. Выбери AutoCAD 2000.';warning.textContent='Найдено MTEXT: '+mtexts+'. Для этого чертежа выбирай «Скачать · AutoCAD 2000» — текст сохранится. R12 отключён: MTEXT в нём не поддерживается.';}
-   if(unsupported2.length)warning.textContent+=' Некоторые объекты ('+unsupported2.join(', ')+') требуют режима «Исправленный исходный».';
-   for(const btn of card.querySelectorAll('button[data-mode]'))btn.addEventListener('click',()=>{try{const mode=btn.dataset.mode;const content=mode==='repair'?DXF.repaired(d.groups,d.b):DXF.compatible(d.groups,d.items,d.b,mode);const filename=suffix(f.name,mode==='repair'?'_repaired':mode==='R12'?'_AutoCAD_R12':'_AutoCAD_2000');download(filename,content);warning.className='msg success';warning.textContent='Готово: '+filename+'. Проверь количество объектов и координаты в AutoCAD.';}catch(e){warning.className='msg warning';warning.textContent=e.message;}});
-  }catch(e){card.innerHTML='<div class="file-name">'+escapeHtml(f.name)+'</div><div class="msg bad">Ошибка: '+escapeHtml(e.message)+'</div>'}
- }}
-elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});elDrop.addEventListener('dragover',e=>{e.preventDefault();elDrop.classList.add('over')});elDrop.addEventListener('dragleave',()=>elDrop.classList.remove('over'));elDrop.addEventListener('drop',e=>{e.preventDefault();elDrop.classList.remove('over');addFiles(e.dataTransfer.files)});
+async function addFiles(files){
+ for(const f of files){
+  if(!f.name.toLowerCase().endsWith('.dxf'))continue;
+  showFile('');document.getElementById('results').hidden=false;
+  elCount.textContent='Файлов DXF · '+(++processed);
+  const card=document.createElement('article');
+  const name=escapeHtml(f.name),size=(f.size/1024).toFixed(1)+' КБ';
+  card.className='file';
+  card.innerHTML='<b>'+name+'</b> · Обработка…';
+  elFiles.prepend(card);
+  try{
+   const text=await DXF.decodeFile(f),d=DXF.analyze(text);
+   const types=Object.entries(d.types).map(([k,v])=>k+' '+v).join(' · ');
+   const bounds=['X','Y','Z'].map((axis,i)=>axis+' '+d.b.lo[i].toFixed(3)+' … '+d.b.hi[i].toFixed(3));
+   card.innerHTML=`
+    <div class="file-row">
+     <div><h3>${name}</h3><small>${size} · DXF ${escapeHtml(d.ver)}</small></div>
+     <span>Объектов <b>${d.items.length}</b></span><span>Слоёв <b>${d.allLayers.length}</b></span>
+     <button class="link instruction" aria-expanded="false">Подробнее</button>
+     <div class="buttons"><button class="btn ghost" data-mode="repair">Исправленный исходный</button>
+      <button class="btn" data-mode="R2000">AutoCAD 2000</button></div>
+    </div>
+    <div class="stats" hidden>${escapeHtml(types)}<br>${bounds.join('    ')}</div>
+    <div class="warning" role="status"></div><div class="response" role="status"></div>`;
+   const toggle=card.querySelector('.instruction'),stats=card.querySelector('.stats');
+   toggle.onclick=()=>{stats.hidden=!stats.hidden;toggle.setAttribute('aria-expanded',String(!stats.hidden));};
+   const unsupported=Object.keys(d.types).filter(t=>!DXF.allowed2000.has(t));
+   if(unsupported.length)card.querySelector('.warning').textContent='Для объектов '+unsupported.join(', ')+' используй «Исправленный исходный». Конвертация в AutoCAD 2000 недоступна.';
+   else if(d.types.MTEXT)card.querySelector('.warning').textContent='Объектов MTEXT — '+d.types.MTEXT+'. AutoCAD 2000 сохраняет многострочный текст.';
+   const response=card.querySelector('.response');
+   for(const btn of card.querySelectorAll('[data-mode]'))btn.onclick=()=>{
+    try{
+     const mode=btn.dataset.mode;
+     const content=mode==='repair'?DXF.repaired(d.groups,d.b):DXF.compatible(d.groups,d.items,d.b,mode);
+     const filename=suffix(f.name,mode==='repair'?'_repaired':'_AutoCAD_2000');
+     download(filename,content);response.className='success';response.textContent='Готово · '+filename+'. Проверь число объектов и координаты в AutoCAD.';
+    }catch(e){response.className='bad';response.textContent=e.message;}
+   };
+  }catch(e){card.innerHTML='<h3>'+name+'</h3><div class="bad" role="alert">'+escapeHtml(e.message)+'</div>';}
+ }
+}
+elPick.addEventListener('change',e=>{addFiles(Array.from(e.target.files));elPick.value=''});elDrop.addEventListener('dragover',e=>{e.preventDefault();elDrop.classList.add('over')});elDrop.addEventListener('dragleave',()=>elDrop.classList.remove('over'));elDrop.addEventListener('drop',e=>{e.preventDefault();elDrop.classList.remove('over');addFiles(Array.from(e.dataTransfer.files))});
 </script>
 <script>
 'use strict';
 (() => {
  const $ = id => document.getElementById(id);
- document.querySelectorAll('[data-tool]').forEach(tab => tab.addEventListener('click', () => {
-   const mode = tab.dataset.tool;
-   document.querySelectorAll('[data-tool]').forEach(t => {t.classList.toggle('active',t.dataset.tool===mode);t.setAttribute('aria-selected',String(t.dataset.tool===mode));});
-   $('dxf-mode').hidden=mode!=='dxf'; $('points-mode').hidden=mode!=='points'; $('gsi-mode').hidden=mode!=='gsi'; $('scripts-mode').hidden=mode!=='scripts';
- }));
  let current=null, completed=null;
  const aliases={
    name:new Set(['name','number','num','id','point','pointid','pointno','pt','ptno','no','номер','имя','точка','точки','numpoint']),
@@ -725,44 +1193,90 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
    }
    if(errors.length)throw Error('Не удалось прочитать '+errors.length+' строк(и): '+errors.slice(0,4).join(' | '));
    if(!rows.length)throw Error('Не найдены корректные точки.');
-   const planZ=Number(String($('pt-plan-z').value).replace(',','.'));
-   if(!Number.isFinite(planZ)||$('pt-plan-z').value.trim()==='')throw Error('Введи числовое значение высоты 2D-плана.');
-   const textHeight=Number($('pt-text-size').value);
+   const planZ=$('pt-mode').value==='2d'?Number(String($('pt-plan-z').value).replace(',','.')):0;
+   if($('pt-mode').value==='2d'&&(!Number.isFinite(planZ)||$('pt-plan-z').value.trim()===''))throw Error('Введи числовое значение высоты 2D-плана.');
+   const textHeight=fmt==='mark'?0.45:Number($('pt-text-size').value);
    const settings={mode:$('pt-mode').value,planZ,textHeight,numbers:$('pt-numbers').value,cross:$('pt-cross').checked,crossSize:Number($('pt-cross-size').value)};
    if(!Number.isFinite(textHeight)||textHeight<0.05||textHeight>25)throw Error('Высота текста должна быть в диапазоне 0.05–25.');
    return {rows,settings,places};
  }
+ let fmt='text';
+ function setMap(open){
+  $('maps').hidden=!open;$('map-summary').hidden=open;
+  $('map-toggle').textContent=open?'Свернуть':'Настроить колонки';
+  $('map-toggle').setAttribute('aria-expanded',String(open));
+ }
+ $('map-toggle').onclick=()=>setMap($('maps').hidden);
+ document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>{fmt=b.dataset.format;refresh();});
+ document.querySelectorAll('[data-geo]').forEach(b=>b.onclick=()=>{$('pt-mode').value=b.dataset.geo;refresh();});
+ for(const id of ['pt-mark-font','pt-mark-size','pt-mark-encoding']){
+  $(id).addEventListener('input',()=>{if(completed){$('pt-error').textContent='';$('pt-ready').textContent='';}});
+ }
+ $('preview-toggle').onclick=()=>{
+  const open=$('pt-settings').classList.toggle('expanded');
+  $('preview-toggle').setAttribute('aria-expanded',String(open));
+  $('preview-toggle').textContent=open?'Свернуть':'Показать таблицу';
+ };
  function refresh(){
-   $('pt-error').textContent='';$('pt-ready').textContent='';$('pt-preview').textContent='';$('pt-count').textContent='';
-   $('pt-download').disabled=true;$('pt-download-text').disabled=true;$('pt-download-mark').disabled=true;completed=null;
-   const cross=$('pt-cross').checked;
-   $('pt-cross-size').disabled=!cross;
-   $('pt-cross-demo').style.display=cross?'':'none';
-   $('pt-cross-demo-text').setAttribute('x',cross?'53':'35');
-   $('pt-cross-demo-text').textContent=$('pt-precision').value==='3'?'30.106':'30.11';
-   $('pt-download-text').textContent=cross?'Скачать DXF — текст + крестики':'Скачать DXF — только текст высоты (TEXT)';
-   if(!current)return;
-   try{
-     completed=assemble(current);
-     $('pt-preview').textContent=completed.rows.slice(0,10).map(r=>r.name+'    X='+r.x+'    Y='+r.y+'    Z='+r.z+'    → '+r.label).join('\n')+(completed.rows.length>10?'\n…':'');
-     $('pt-count').textContent=completed.rows.length+' точек';
-     $('pt-ready').textContent='Готово: '+completed.rows.length+' точек. Выбери TEXT, M1502 или круглую отметку ниже. Точность подписи: '+completed.places+' знака. X/Y не округляются.';
-     $('pt-download').disabled=false;$('pt-download-text').disabled=false;$('pt-download-mark').disabled=false;
-      $('pt-mark-demo-height').textContent='('+completed.rows[0].label+')';
-     $('pt-plan-z').disabled=$('pt-mode').value==='3d';
-   }catch(e){$('pt-error').textContent='Ошибка: '+e.message;}
+  const mode=$('pt-mode').value,cross=$('pt-cross').checked;
+  document.querySelectorAll('[data-for]').forEach(el=>el.toggleAttribute('hidden',!el.dataset.for.split(' ').includes(fmt)));
+  document.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.format===fmt)));
+  document.querySelectorAll('[data-geo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.geo===mode)));
+  $('pt-plan-z').disabled=mode==='3d';
+  $('pt-cross-size').disabled=!cross;
+  $('pt-cross-demo').style.display=cross?'':'none';
+  $('pt-cross-demo-text').setAttribute('x',cross?'64':'30');
+  const names={'pt-download':'M1502','pt-download-mark':'Люки','pt-download-text':cross?'TEXT + крестики':'TEXT'};
+  for(const [id,label] of Object.entries(names)){
+   $(id).disabled=true;$(id).textContent='Скачать DXF · '+label+' · '+mode.toUpperCase();
+  }
+  for(const id of ['pt-count','pt-error','pt-ready','pt-preview','pt-state'])$(id).textContent='';
+  completed=null;
+  if(!current)return;
+  $('map-summary').textContent=['name','x','y','z'].map((f,i)=>{
+   const v=$('pt-map-'+f).value;
+   const name=v==='auto'?(i?'—':'авто'):current.header?.names[v]||'№'+(Number(v)+1);
+   return ['Имя','X','Y','Z'][i]+' → '+name;
+  }).join('     ');
+  const off=$('pt-offset-apply');
+  off.disabled=!current.offset;
+  $('offset-panel').hidden=!current.offset;
+  $('phone-point').textContent='';
+  $('pt-offset').textContent=current.offset?(off.checked?'Применён к локальным координатам':'Выключен · только для локальных координат')+' · '+current.offset.join(' / '):'В файле нет #offset';
+  $('pt-offset').classList.toggle('warning',off.checked);
+  const drawing=document.querySelector('.drawing');
+  drawing.hidden=true;$('sample-hint').textContent='';
+  try{
+   completed=assemble(current);
+   const {rows,settings}=completed,first=rows[0];
+   table($('pt-preview'),['Точка','X / Восток','Y / Север',off.checked?'Z + offset':'Z исходная','Подпись'],
+    rows.slice(0,10).map(r=>[r.name,r.x,r.y,r.z,fmt==='mark'?'('+r.label+')':r.label]));
+   $('pt-count').textContent='Показано '+Math.min(10,rows.length)+' из '+rows.length;
+   $('phone-point').textContent='X '+first.x+'   Y '+first.y+'\nZ '+first.z+' → '+(fmt==='mark'?'('+first.label+')':first.label);
+   $('pt-state').textContent='Готово';
+   drawing.hidden=false;
+   $('pt-mark-demo-height').textContent='('+first.label+')';
+   $('pt-cross-demo-text').textContent=first.label;
+   $('block-height').textContent=first.label;
+   $('block-name').textContent=settings.numbers==='show'?first.name:'';
+   $('sample-hint').textContent=fmt==='mark'?'Условный вид люка':fmt==='block'?'Атрибуты M1502':cross?'Центр крестика на X/Y':'Подпись на X/Y';
+   for(const id of Object.keys(names))$(id).disabled=false;
+  }catch(e){
+   $('pt-error').textContent=e.message;
+   if(!/^(Введи числовое значение высоты|Высота текста)/i.test(e.message))setMap(true);
+  }
  }
  async function selectFile(file){
    if(!file)return;let text;
    try{const bytes=await file.arrayBuffer();try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){text=new TextDecoder('windows-1251').decode(bytes);}
      current=analyzeText(text);
      $('pt-filename').textContent=file.name;
-     $('pt-file-info').hidden=false;$('pt-settings').hidden=false;
-     $('pt-summary').textContent=current.data.length+' строк с данными · разделитель '+({'ws':'пробелы','\t':'табуляция',',':'запятая',';':'точка с запятой'}[current.delimiter]||current.delimiter)+(current.header?' · заголовок распознан':' · без заголовка');
+     showFile('pt-');$('pt-settings').hidden=false;
+     $('pt-summary').textContent=current.data.length+' строк · разделитель '+({'ws':'пробелы','\t':'табуляция',',':'запятая',';':'точка с запятой'}[current.delimiter]||current.delimiter)+(current.header?' · заголовок распознан':' · без заголовка');
      $('pt-offset').textContent=current.offset?'Найден #offset: '+current.offset.join(', ')+'. По умолчанию не прибавляется.':'Строка #offset отсутствует.';
      $('pt-offset-apply').checked=false;
-     updateMapControls(current);refresh();
-   }catch(e){current=null;completed=null;$('pt-file-info').hidden=false;$('pt-settings').hidden=true;$('pt-filename').textContent='Ошибка: '+e.message;$('pt-summary').textContent='';$('pt-offset').textContent='';}
+     setMap(false);updateMapControls(current);refresh();
+   }catch(e){current=null;completed=null;showFile('pt-');$('pt-settings').hidden=true;$('pt-filename').textContent='Ошибка: '+e.message;$('pt-summary').textContent='';$('pt-offset').textContent='';}
  }
  const pick=$('pt-pick'),drop=$('pt-drop');
  pick.addEventListener('change',e=>{selectFile(e.target.files[0]);pick.value='';});
@@ -772,6 +1286,7 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
  for(const id of ['pt-map-name','pt-map-x','pt-map-y','pt-map-z','pt-precision','pt-naming','pt-offset-apply','pt-mode','pt-plan-z','pt-text-size','pt-numbers','pt-cross','pt-cross-size'])$(id).addEventListener('change',refresh);
  function exportPoints(onlyText){
    if(!completed)return;
+   $('pt-error').textContent='';
    try{
      const result=(onlyText?DXF.textHeightDxf:DXF.heightDxf)(completed.rows,completed.settings);
      const mode=completed.settings.mode.toUpperCase();
@@ -885,38 +1400,45 @@ elPick.addEventListener('change',e=>{addFiles(e.target.files);elPick.value=''});
  function makeText(data,rows=data.rows){
    return rows.map(r=>r.name+','+r.e.toFixed(data.precision)+','+r.n.toFixed(data.precision)+','+r.h.toFixed(data.precision)).join('\n')+'\n';
  }
- function compareText(checks){
-   if(!checks.length)return '';
-   return 'Сравнение внешних координат с одноимёнными точками GSI (внешние − GSI):\n'+checks.map(c=>c.name+': ΔE '+(c.de>=0?'+':'')+c.de.toFixed(3)+' м; ΔN '+(c.dn>=0?'+':'')+c.dn.toFixed(3)+' м; ΔZ '+(c.dz>=0?'+':'')+c.dz.toFixed(3)+' м; план '+c.horizontal.toFixed(3)+' м').join('\n');
- }
  function basename(){return ($('gsi-filename').textContent||'control_points').replace(/\.[^.]+$/,'').replace(/[^\w.\-А-Яа-я]+/g,'_');}
  function downloadText(name,text,type){
    const blob=new Blob([text],{type:type||'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
  }
+ function expand(show){
+  $('extras').hidden=!show;$('edit-gsi').textContent=show?'Свернуть':'Развернуть';
+  $('edit-gsi').setAttribute('aria-expanded',String(show));
+ }
+ $('edit-gsi').onclick=()=>expand($('extras').hidden);
  function refresh(){
-   $('gsi-error').textContent='';$('gsi-ready').textContent='';$('gsi-check').textContent='';$('gsi-preview').textContent='';$('gsi-count').textContent='';
-   $('gsi-download-csv').disabled=true;$('gsi-download-txt').disabled=true;completed=null;
-   if(!rawText)return;
-   try{
-     completed=assemble();const st=completed.base.stats;
-     $('gsi-summary').textContent=st.coordinateRecords+' координатных записей · '+st.unique+' уникальных точек · выбрано станций: '+st.stationChosen+' · измеренных: '+st.measuredChosen;
-     $('gsi-duplicates').textContent=st.duplicates.length?'Повторяющихся имён: '+st.duplicates.length+'. При наличии 84/85/86 выбрана запись станции. Максимальное отличие повторных записей: '+st.maxSpread.toFixed(3)+' м.':'Повторяющихся имён точек нет.';
-     $('gsi-check').textContent=compareText(completed.checks);
-     const extra=completed.externalCount?' Внешних точек: '+completed.externalCount+'; заменено '+completed.replaced+', добавлено '+completed.added+'.':'';
-     $('gsi-ready').textContent='Готово: '+completed.rows.length+' опорных точек для Lixel Studio.'+extra;
-     $('gsi-count').textContent=completed.rows.length+' точек';
-     $('gsi-preview').textContent=makeText(completed,completed.rows.slice(0,14)).trimEnd()+(completed.rows.length>14?'\n…':'');
-     $('gsi-download-csv').disabled=false;$('gsi-download-txt').disabled=false;
-   }catch(e){$('gsi-error').textContent='Ошибка: '+e.message;}
+  for(const id of ['gsi-error','gsi-ready','gsi-check','gsi-preview','gsi-count','gsi-summary','gsi-duplicates'])$(id).textContent='';
+  $('gsi-download-csv').disabled=true;$('gsi-download-txt').disabled=true;completed=null;
+  $('delta').hidden=true;
+  if(!rawText)return;
+  try{
+   completed=assemble();
+   const {base,rows,checks,precision,externalCount,added,replaced}=completed,st=base.stats;
+   $('gsi-summary').textContent=st.coordinateRecords+' записей · '+st.unique+' уникальных · станций '+st.stationChosen+' · измеренных '+st.measuredChosen;
+   $('gsi-duplicates').classList.toggle('warning',!!st.duplicates.length);
+   $('gsi-duplicates').textContent=st.duplicates.length?'Повторяющихся имён — '+st.duplicates.length+'. Приоритет у станции. Максимальное отличие '+st.maxSpread.toFixed(3)+' м.':'Повторяющихся имён нет';
+   if(checks.length){
+    const signed=v=>(v>=0?'+':'')+v.toFixed(3);
+    $('delta').hidden=false;
+    table($('gsi-check'),['Точка','ΔE','ΔN','ΔZ','В плане'],checks.map(c=>[c.name,signed(c.de),signed(c.dn),signed(c.dz),c.horizontal.toFixed(3)]));
+   }
+   $('gsi-ready').textContent=externalCount?'Внешних точек '+externalCount+' · заменено '+replaced+' · добавлено '+added:'';
+   $('gsi-count').textContent='Показано '+Math.min(14,rows.length)+' из '+rows.length;
+   table($('gsi-preview'),['Точка','Easting','Northing','Elevation'],rows.slice(0,14).map(r=>[r.name,r.e.toFixed(precision),r.n.toFixed(precision),r.h.toFixed(precision)]));
+   $('gsi-download-csv').disabled=false;$('gsi-download-txt').disabled=false;
+  }catch(e){$('gsi-error').textContent=e.message;expand(true);}
  }
  async function selectFile(file){
    if(!file)return;
    try{
      const bytes=await file.arrayBuffer();
      try{rawText=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){rawText=new TextDecoder('windows-1251').decode(bytes);}
-     $('gsi-filename').textContent=file.name;$('gsi-file-info').hidden=false;$('gsi-settings').hidden=false;refresh();
-   }catch(e){rawText='';completed=null;$('gsi-file-info').hidden=false;$('gsi-settings').hidden=true;$('gsi-filename').textContent='Ошибка: '+e.message;$('gsi-summary').textContent='';$('gsi-duplicates').textContent='';}
+     $('gsi-filename').textContent=file.name;showFile('gsi-');$('gsi-settings').hidden=false;refresh();
+   }catch(e){rawText='';completed=null;showFile('gsi-');$('gsi-settings').hidden=true;$('gsi-filename').textContent='Ошибка: '+e.message;$('gsi-summary').textContent='';$('gsi-duplicates').textContent='';}
  }
  const pick=$('gsi-pick'),drop=$('gsi-drop');
  pick.addEventListener('change',e=>{selectFile(e.target.files[0]);pick.value='';});
