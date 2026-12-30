@@ -573,13 +573,14 @@ A2 180706.918 647480.437 31.407"></textarea>
       </details>
  </article>
  <article class="cols">
-  <h3>ROTATEMARK</h3>
-  <p class="script-commands"><code>ROTATEMARK</code></p>
-  <p class="script-desc">Поворачивает составную отметку вокруг её собственного центра.</p>
+  <h3>ROTATEMARK v2.1</h3>
+  <p class="script-commands"><code>ROTATEMARK</code> <code>ROTATEMARKPERP</code> <code>RMP</code></p>
+  <p class="script-desc">Поворачивает текстовые и составные отметки параллельно или перпендикулярно стене, сохраняя расположение элементов.</p>
   <button class="link instruction" aria-expanded="false" aria-controls="steps-7">Инструкция</button>
   <a class="btn ghost" href="scripts/autocad/RotateMarks.lsp" download="RotateMarks.lsp" aria-label="Скачать RotateMarks.lsp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .LSP</a>
   <details id="steps-7" hidden><summary>Инструкция</summary>
-        <ol><li>Запусти ROTATEMARK и выбери Relative (поворот на угол) или Align (выравнивание по заданному углу).</li><li>Введи угол в градусах. В режиме Align укажи разделительную линию отметки по запросу.</li><li>Выделяй по одной отметке целиком, затем укажи центр или прими найденный центр (Enter).</li><li>Повторяй для других отметок. Enter на пустом выборе завершает команду, U отменяет сессию.</li></ol>
+        <ol><li>Загрузи файл через APPLOAD. Если используешь автозагрузку, замени старую версию.</li><li>Запусти ROTATEMARK: Align — параллельно, Perpendicular — перпендикулярно, Relative — поворот на угол, Flip — разворот на 180°. RMP или ROTATEMARKPERP сразу включает перпендикулярный режим.</li><li>Для Align и Perpendicular укажи направление двумя точками (Points), выбери линию или сегмент полилинии (Line), либо введи угол (Angle). Подтверди Readable или выбери другое направление текста.</li><li>Выбери одну отметку целиком, включая оба текста и разделительную линию. Если направление не определяется автоматически, укажи опорный элемент отметки. Нажми Enter для найденного центра или укажи свой.</li><li>Повторяй для других отметок с тем же направлением. Enter на пустом выборе завершает команду; U отменяет сессию.</li></ol>
+        <p class="script-note">v2.1: синтаксис и расчёт углов проверены; работа на реальном DWG пока не проверена. AutoCAD для Windows.</p>
       </details>
  </article>
 </div></section></main>
